@@ -1,38 +1,66 @@
-{% extends 'index.html' %} {% block content %}
-<h1>
-    게시글 목록
-</h1>
-<hr />
-<form action="{{ url_for('create_post') }}" method="post">
-    <div>
-        <label for="title">제목</label>
-        <input type="text" id="title" name="title" maxlength="100" required>
-    </div>
-    <div>
-        <label for="body">내용</label>
-        <textarea id="body" name="body" rows="5" required></textarea>
-    </div>
-    <div>
-        <label for="tags">태그</label>
-        <input type="text" id="tags" name="tags" placeholder="쉼표로 구분 (예: flask, python)">
-    </div>
-    <button type="submit">글 올리기</button>
-</form>
+{% extends 'index.html' %}
+{% block title %}게시글 · Smart Bulletin{% endblock %}
+{% block content %}
+<h1 class="h4 fw-bold mb-4">게시글</h1>
 
-{% for item in items %}
-<div>
-    <hr />
-    <h2>
-        {{ item.title }}
+<!-- 글쓰기 -->
+<section class="card mb-5">
+    <div class="card-body p-4">
+        <h2 class="h6 fw-semibold mb-3">새 글 작성</h2>
+        <form action="{{ url_for('api.create_post') }}" method="post"
+              data-ajax-form data-error-message="글을 올리지 못했습니다.">
+            <div class="mb-3">
+                <label for="title" class="form-label">제목</label>
+                <input type="text" class="form-control" id="title" name="title" maxlength="100" required>
+            </div>
+            <div class="mb-3">
+                <label for="body" class="form-label">내용</label>
+                <textarea class="form-control" id="body" name="body" rows="5" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="tags" class="form-label">태그 <span class="text-body-secondary fw-normal">(선택)</span></label>
+                <input type="text" class="form-control" id="tags" name="tags" placeholder="쉼표로 구분 (예: flask, python)">
+            </div>
+            <div class="alert alert-danger py-2 small d-none" role="alert" data-form-error></div>
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary">글 올리기</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- 글 목록 -->
+<section>
+    <h2 class="h6 fw-semibold mb-3">
+        전체 글 <span class="text-body-secondary fw-normal">{{ items | length }}</span>
     </h2>
-    <p>
-        <small>
-            태그: {{ item.tags | join(', ') }}
-        </small>
-    </p>
-    <p>
-        {{ item.body }}
-    </p>
-</div>
-{% endfor %}
+
+    {% if items %}
+    <div class="list-group post-list">
+        {% for item in items %}
+        <a href="{{ url_for('show_one_post', post_id=item.post_id) }}" class="list-group-item list-group-item-action">
+            <div class="post-title mb-1">{{ item.title }}</div>
+            <div class="post-meta">
+                {{ item.user }}
+                {% if item.created_at %} · {{ item.created_at | datefmt }}{% endif %}
+                · 댓글 {{ (item.comments or []) | length }}
+            </div>
+            {% if item.tags %}
+            <div class="d-flex flex-wrap gap-1 mt-2">
+                {% for tag in item.tags %}
+                <span class="badge tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+        <div class="card-body text-center text-body-secondary py-5">
+            아직 게시글이 없어요. 첫 글을 올려 보세요.
+        </div>
+    </div>
+    {% endif %}
+</section>
 {% endblock %}

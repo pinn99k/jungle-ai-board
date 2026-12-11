@@ -1,0 +1,56 @@
+{% extends 'index.html' %}
+{% block title %}{{ post.title }} · Smart Bulletin{% endblock %}
+{% block content %}
+<a href="{{ url_for('show_posts') }}" class="back-link d-inline-block mb-3">← 목록으로</a>
+
+<!-- 본문 -->
+<article class="card mb-4">
+    <div class="card-body p-4">
+        <h1 class="h4 fw-bold mb-2">{{ post.title }}</h1>
+        <div class="post-meta">
+            {{ post.user }}
+            {% if post.created_at %} · {{ post.created_at | datefmt }}{% endif %}
+        </div>
+        {% if post.tags %}
+        <div class="d-flex flex-wrap gap-1 mt-2">
+            {% for tag in post.tags %}
+            <span class="badge tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <hr class="my-4">
+        {# pre-wrap이라 태그와 내용 사이에 줄바꿈을 넣으면 공백으로 보여요 #}
+        <div class="post-body">{{ post.body }}</div>
+    </div>
+</article>
+
+<!-- 댓글 -->
+{% set comments = post.comments or [] %}
+<section class="card">
+    <div class="card-body p-4">
+        <h2 class="h6 fw-semibold mb-3">
+            댓글 <span class="text-body-secondary fw-normal">{{ comments | length }}</span>
+        </h2>
+
+        {% if comments %}
+        <ul class="list-unstyled mb-4">
+            {% for comment in comments %}
+            <li class="comment">{{ comment }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-body-secondary small mb-4">첫 댓글을 남겨 보세요.</p>
+        {% endif %}
+
+        <form action="{{ url_for('api.create_comment', post_id=post.post_id) }}" method="post"
+              data-ajax-form data-error-message="댓글을 작성하지 못했습니다.">
+            <label for="comment-body" class="visually-hidden">댓글 내용</label>
+            <textarea class="form-control mb-2" id="comment-body" name="body" rows="3" placeholder="댓글을 입력하세요" required></textarea>
+            <div class="alert alert-danger py-2 small d-none" role="alert" data-form-error></div>
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary btn-sm">댓글 작성</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

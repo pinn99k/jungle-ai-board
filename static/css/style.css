@@ -1,0 +1,188 @@
+/* =========================================================
+   Smart Bulletin 디자인 시스템
+   Bootstrap 5 위에 프로젝트 토큰을 얹는 구조예요.
+   색이나 간격을 바꿀 때는 1번 토큰 값만 고치면 전체에 반영돼요.
+   ========================================================= */
+
+/* 1. 디자인 토큰 ------------------------------------------ */
+:root {
+    /* 색상 */
+    --color-primary: #3b5bdb;
+    --color-primary-hover: #364fc7;
+    --color-primary-rgb: 59, 91, 219;
+
+    --color-text: #1f2328;
+    --color-text-muted: #6b7280;
+    --color-border: #e5e7eb;
+    --color-surface: #ffffff;
+    --color-background: #f7f8fa;
+
+    --color-tag-bg: #f1f3f5;
+    --color-tag-text: #495057;
+
+    /* 글꼴 */
+    --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+    /* 모양과 크기 */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --content-width: 760px;
+}
+
+/* 2. 토큰을 Bootstrap 변수에 연결 ---------------------------- */
+:root {
+    --bs-body-font-family: var(--font-sans);
+    --bs-body-color: var(--color-text);
+    --bs-secondary-color: var(--color-text-muted);
+    --bs-border-color: var(--color-border);
+    --bs-border-radius: var(--radius-sm);
+    --bs-border-radius-lg: var(--radius-md);
+
+    --bs-primary: var(--color-primary);
+    --bs-primary-rgb: var(--color-primary-rgb);
+    --bs-link-color: var(--color-primary);
+    --bs-link-color-rgb: var(--color-primary-rgb);
+    --bs-link-hover-color: var(--color-primary-hover);
+    --bs-link-hover-color-rgb: var(--color-primary-rgb);
+}
+
+/* 카드·입력칸은 흰색으로 두고, 페이지 바탕만 회색으로 */
+body {
+    background-color: var(--color-background);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-bg: var(--color-primary-hover);
+    --bs-btn-hover-border-color: var(--color-primary-hover);
+    --bs-btn-active-bg: var(--color-primary-hover);
+    --bs-btn-active-border-color: var(--color-primary-hover);
+    --bs-btn-disabled-bg: var(--color-primary);
+    --bs-btn-disabled-border-color: var(--color-primary);
+    --bs-btn-focus-shadow-rgb: var(--color-primary-rgb);
+}
+
+.form-control:focus {
+    border-color: rgba(var(--color-primary-rgb), 0.5);
+    box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-rgb), 0.15);
+}
+
+.card {
+    --bs-card-border-color: var(--color-border);
+}
+
+/* 3. 레이아웃 --------------------------------------------- */
+.page-container {
+    max-width: var(--content-width);
+}
+
+.site-header {
+    background-color: var(--color-surface);
+}
+
+/* 4. 컴포넌트 --------------------------------------------- */
+
+/* 작성자 · 시간 같은 보조 정보 */
+.post-meta {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+/* 게시글 목록 */
+.post-list .list-group-item {
+    padding: 1rem 1.25rem;
+}
+
+.post-title {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.post-list .list-group-item-action:hover .post-title {
+    color: var(--color-primary);
+}
+
+/* 본문과 댓글: 입력한 줄바꿈을 그대로 보여주고, 긴 단어는 줄바꿈 */
+.post-body,
+.comment {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.post-body {
+    line-height: 1.75;
+}
+
+/* 태그 */
+.tag {
+    --bs-badge-font-weight: 500;
+    --bs-badge-color: var(--color-tag-text);
+    background-color: var(--color-tag-bg);
+    border: 1px solid var(--color-border);
+}
+
+/* 댓글 목록 */
+.comment {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.comment:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+/* 목록으로 돌아가기 링크 */
+.back-link {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--color-text);
+}
+
+/* 테마 전환 버튼: 지금 테마의 반대쪽 아이콘을 보여줘요 (라이트 → 달, 다크 → 해) */
+.theme-toggle {
+    --bs-btn-color: var(--color-text-muted);
+    --bs-btn-border-color: var(--color-border);
+    --bs-btn-hover-color: var(--color-text);
+    --bs-btn-hover-bg: var(--bs-tertiary-bg);
+    --bs-btn-hover-border-color: var(--color-border);
+    --bs-btn-active-color: var(--color-text);
+    --bs-btn-active-bg: var(--bs-tertiary-bg);
+    --bs-btn-active-border-color: var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+}
+
+.theme-toggle .icon-sun,
+[data-bs-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+[data-bs-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+[data-bs-theme="dark"] {
+    --color-primary: #5c7cfa;            /* 어두운 바탕에서 잘 보이게 조금 밝게 */
+    --color-primary-hover: #748ffc;
+    --color-primary-rgb: 92, 124, 250;
+
+    --color-text: #e6e8eb;
+    --color-text-muted: #9aa1ab;
+    --color-border: #2f343b;
+    --color-surface: #1c1f24;
+    --color-background: #131518;
+
+    --color-tag-bg: #262a30;
+    --color-tag-text: #c5cad1;
+}
