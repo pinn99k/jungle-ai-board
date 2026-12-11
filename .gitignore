@@ -1,12 +1,12 @@
 # secrets
 .env
-
 # python
 __pycache__/
 *.pyc
 .venv/
 venv/
-
 # local data
 *.db
 *.sqlite3
+1.env
+data/
