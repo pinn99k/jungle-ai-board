@@ -9,4 +9,6 @@ venv/
 
 # local data
 *.db
+*.db-*
 *.sqlite3
+*.sqlite3-*

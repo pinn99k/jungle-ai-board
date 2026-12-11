@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정글 학습 게시판</title>
+  <link rel="stylesheet" href="{{ url_for('assets', filename='style.css') }}">
+  <script defer src="{{ url_for('assets', filename='board.js') }}"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#posts"><span class="brand-mark" aria-hidden="true">J</span>정글 학습 게시판</a>
+      <nav aria-label="주 메뉴">
+        <a href="#posts">게시판</a>
+        <a href="#assistant" id="assistant-link">AI 도우미</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell layout">
+    <section id="board" class="board" aria-label="게시판" aria-busy="true">
+      <p class="muted">게시판을 불러오는 중입니다…</p>
+    </section>
+    <aside id="assistant" class="panel assistant" aria-labelledby="assistant-title">
+      <div class="assistant-heading">
+        <h2 id="assistant-title">AI 도우미</h2>
+        <span class="mode">{{ 'OpenAI' if ai_mode == 'openai' else '로컬 데모' }}</span>
+      </div>
+      <form id="assistant-form">
+        <label for="assistant-question">질문 또는 요청</label>
+        <textarea id="assistant-question" name="question" rows="4" maxlength="1600"
+                  placeholder="예: 프로세스와 스레드의 차이를 알려줘" required></textarea>
+        <div class="assistant-actions">
+          <button class="primary" type="submit" value="rag">근거로 답변</button>
+          <button class="secondary" type="submit" value="agent">Agent 실행</button>
+        </div>
+      </form>
+      <div id="assistant-result" class="result" aria-live="polite" hidden></div>
+    </aside>
+  </main>
+  <template id="list-view">
+    <div class="view-heading">
+      <div><h1>게시글</h1><p class="muted" data-count></p></div>
+      <a class="primary button" href="#new">글 작성</a>
+    </div>
+    <label for="filter" class="sr-only">게시글 필터</label>
+    <input id="filter" type="search" placeholder="제목, 태그, 작성자로 검색">
+    <ul class="post-list" data-posts></ul>
+  </template>
+  <template id="detail-view">
+    <a class="back" href="#posts">← 목록으로</a>
+    <article class="panel article">
+      <h1 data-title></h1>
+      <p class="muted" data-meta></p>
+      <div class="tags" data-tags></div>
+      <p class="prose" data-body></p>
+    </article>
+    <section class="panel comments">
+      <div class="view-heading">
+        <h2 data-comment-count>댓글</h2>
+        <button type="button" class="secondary" data-summary>AI 요약</button>
+      </div>
+      <div class="result" data-summary-result aria-live="polite" hidden></div>
+      <ul class="comment-list" data-comments></ul>
+      <form data-comment-form>
+        <label>작성자 <input name="author" maxlength="40" placeholder="익명"></label>
+        <label>댓글 <textarea name="body" rows="3" maxlength="3000" required></textarea></label>
+        <button class="primary" type="submit">댓글 등록</button>
+        <p data-comment-status class="status" role="status"></p>
+      </form>
+    </section>
+  </template>
+  <template id="compose-view">
+    <a class="back" href="#posts">← 목록으로</a>
+    <section class="panel compose">
+      <h1>글 작성</h1>
+      <form data-compose>
+        <label>제목 <input name="title" maxlength="160" placeholder="질문의 핵심을 적어주세요" required></label>
+        <label>작성자 <input name="author" maxlength="40" placeholder="익명"></label>
+        <label>본문 <textarea name="body" rows="8" maxlength="12000" required></textarea></label>
+        <label>태그 <input name="tags" maxlength="200" placeholder="운영체제, 스레드, 문맥 교환"></label>
+        <div class="assistant-actions">
+          <button class="secondary" type="button" data-review>AI로 점검</button>
+          <button class="primary" type="submit">게시글 저장</button>
+        </div>
+        <p data-compose-status class="status" role="status"></p>
+      </form>
+      <div class="result review-result" data-review-result aria-live="polite" hidden></div>
+    </section>
+  </template>
+</body>
+</html>
