@@ -10,3 +10,6 @@ venv/
 # local data
 *.db
 *.sqlite3
+
+# editor
+.vscode/
