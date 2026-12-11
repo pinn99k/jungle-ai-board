@@ -1,0 +1,38 @@
+{% extends 'index.html' %} {% block content %}
+<h1>
+    게시글 목록
+</h1>
+<hr />
+<form action="{{ url_for('create_post') }}" method="post">
+    <div>
+        <label for="title">제목</label>
+        <input type="text" id="title" name="title" maxlength="100" required>
+    </div>
+    <div>
+        <label for="body">내용</label>
+        <textarea id="body" name="body" rows="5" required></textarea>
+    </div>
+    <div>
+        <label for="tags">태그</label>
+        <input type="text" id="tags" name="tags" placeholder="쉼표로 구분 (예: flask, python)">
+    </div>
+    <button type="submit">글 올리기</button>
+</form>
+
+{% for item in items %}
+<div>
+    <hr />
+    <h2>
+        {{ item.title }}
+    </h2>
+    <p>
+        <small>
+            태그: {{ item.tags | join(', ') }}
+        </small>
+    </p>
+    <p>
+        {{ item.body }}
+    </p>
+</div>
+{% endfor %}
+{% endblock %}
