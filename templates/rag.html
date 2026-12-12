@@ -1,0 +1,33 @@
+{% extends 'index.html' %}
+{% block title %}AI 질문 · Smart Bulletin{% endblock %}
+{% block content %}
+<h1 class="h4 fw-bold mb-4">AI 질문</h1>
+
+<section class="card chat-card">
+    <!-- 대화 영역: 질문은 오른쪽, 답변은 왼쪽 말풍선으로 쌓여요 -->
+    <div class="card-body chat-log" data-chat-log role="log" aria-live="polite" aria-label="AI 대화">
+        <div class="chat-row bot">
+            <div class="chat-bubble">
+                <div class="chat-text">게시판 글을 바탕으로 답해드려요. 궁금한 걸 물어보세요.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 질문 입력 -->
+    <div class="card-footer chat-footer">
+        <form action="{{ url_for('api.ask_and_retrieve') }}" method="post"
+              data-rag-form data-post-url="{{ url_for('show_posts') }}">
+            <div class="input-group">
+                <input type="text" class="form-control" name="query" maxlength="500"
+                       placeholder="예: 부트스트랩 탭이 클릭해도 안 바뀌어요"
+                       autocomplete="off" required aria-label="질문">
+                <button type="submit" class="btn btn-primary">보내기</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rag-chat.js') }}"></script>
+{% endblock %}

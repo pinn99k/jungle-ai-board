@@ -20,6 +20,11 @@
     --color-tag-bg: #f1f3f5;
     --color-tag-text: #495057;
 
+    /* AI 질문 말풍선 */
+    --color-bubble-user-bg: #3b5bdb;
+    --color-bubble-user-text: #ffffff;
+    --color-bubble-bot-bg: #f1f3f5;
+
     /* 글꼴 */
     --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
         system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -145,6 +150,102 @@ body {
     color: var(--color-text);
 }
 
+/* AI 질문: 질문은 오른쪽 파란 말풍선, 답변은 왼쪽 회색 말풍선 */
+.chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: min(60vh, 560px);
+    overflow-y: auto;
+}
+
+.chat-row {
+    display: flex;
+}
+
+.chat-row.user {
+    justify-content: flex-end;
+}
+
+.chat-bubble {
+    max-width: 80%;
+    padding: 0.625rem 0.875rem;
+    border-radius: 1rem;
+    line-height: 1.6;
+}
+
+.chat-row.user .chat-bubble {
+    background-color: var(--color-bubble-user-bg);
+    color: var(--color-bubble-user-text);
+    border-bottom-right-radius: 0.25rem;
+}
+
+.chat-row.bot .chat-bubble {
+    background-color: var(--color-bubble-bot-bg);
+    color: var(--color-text);
+    border-bottom-left-radius: 0.25rem;
+}
+
+/* 질문과 답변의 줄바꿈을 그대로 보여주고, 긴 단어는 줄바꿈 */
+.chat-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.chat-bubble.is-error .chat-text {
+    color: var(--bs-danger-text-emphasis);
+}
+
+/* 답변 아래 참고한 글 목록 */
+.chat-sources {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.8125rem;
+}
+
+.chat-sources-label {
+    margin-bottom: 0.125rem;
+    color: var(--color-text-muted);
+}
+
+.chat-source a {
+    text-decoration: none;
+}
+
+.chat-source a:hover {
+    text-decoration: underline;
+}
+
+.chat-score {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.chat-footer {
+    background-color: var(--color-surface);
+    padding: 0.75rem;
+}
+
+/* 답변을 기다리는 동안 움직이는 점 세 개 */
+.typing-dot {
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin: 0 0.1rem;
+    border-radius: 50%;
+    background-color: var(--color-text-muted);
+    animation: typing 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30%           { opacity: 1;   transform: translateY(-0.2rem); }
+}
+
 /* 테마 전환 버튼: 지금 테마의 반대쪽 아이콘을 보여줘요 (라이트 → 달, 다크 → 해) */
 .theme-toggle {
     --bs-btn-color: var(--color-text-muted);
@@ -185,4 +286,7 @@ body {
 
     --color-tag-bg: #262a30;
     --color-tag-text: #c5cad1;
+
+    --color-bubble-user-bg: #4263eb;     /* 흰 글자가 잘 읽히도록 primary보다 조금 진하게 */
+    --color-bubble-bot-bg: #262a30;
 }

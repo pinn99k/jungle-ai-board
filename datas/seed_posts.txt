@@ -1,0 +1,30 @@
+부트스트랩 탭은 JS가 있어야 동작한다 | bootstrap.min.css만 넣으면 nav-tabs 모양은 나오지만 클릭해도 패널이 바뀌지 않는다. data-bs-toggle="tab"을 쓰려면 bootstrap.bundle.min.js를 body 끝에 추가해야 한다. | bootstrap, frontend, 탭
+Flask에서 라우트별로 탭 나누기 | 탭마다 라우트와 템플릿을 하나씩 만들고, base 템플릿에서 request.endpoint를 비교해 active 클래스를 붙였다. JS 없이 동작하고 새로고침해도 같은 탭에 머문다. | flask, jinja2, 탭
+url_for BuildError를 만난 이유 | 탭 목록에 아직 만들지 않은 엔드포인트 이름을 먼저 넣었더니 모든 페이지가 BuildError로 멈췄다. 라우트를 먼저 만들고 나서 탭을 추가하자. | flask, 에러, 디버깅
+Jinja2 템플릿 상속 정리 | index.html에 block content를 두고 각 페이지는 extends로 상속한다. 헤더와 탭 바는 한 번만 작성하면 모든 페이지에 자동으로 붙는다. | jinja2, flask, 템플릿
+VS Code 자동 포맷이 Jinja 태그를 쪼갠다 | 저장할 때 HTML 포매터가 if 태그를 두 줄로 나눴다. 동작은 하지만 git diff가 파일 전체로 잡혀서, HTML 파일은 저장 시 자동 포맷을 꺼두었다. | vscode, jinja2, git
+RAG를 한 줄로 설명하면 | 질문과 비슷한 문서를 먼저 검색하고, 그 내용을 프롬프트에 넣어 LLM이 답하게 하는 방식이다. 모델이 모르는 우리 게시판 내용으로도 답할 수 있다. | rag, llm, 개념
+임베딩을 별도 컬렉션에 저장하는 이유 | articles에 벡터를 넣으면 목록 조회와 API 응답이 무거워진다. 글 하나에 청크가 여러 개일 수 있고, 모델을 바꿀 때 컬렉션만 지우고 다시 만들 수 있어서 분리했다. | mongodb, 임베딩, 설계
+임베딩 문서 스키마 정하기 | post_id, chunk_index, text, embedding, model 필드를 두었다. text를 같이 저장해두면 검색한 뒤 articles를 다시 조회하지 않아도 된다. | mongodb, 임베딩, rag
+코사인 유사도를 행렬 곱 한 번으로 | 게시글 벡터를 (N, 3072) 행렬로 쌓고 질문 벡터와 곱하면 N개의 점수가 한 번에 나온다. 미리 정규화해두면 내적이 곧 코사인 유사도다. | numpy, 임베딩, 수학
+argsort로 상위 k개 뽑기 | np.argsort(scores)[::-1][:5]로 점수가 높은 순서대로 인덱스 5개를 얻는다. 인덱스가 docs 순서와 같아서 원문을 그대로 꺼낼 수 있다. | numpy, rag, 검색
+최소 유사도 기준은 실험으로 정한다 | 관련 있는 질문과 무관한 질문을 10개씩 던져 1등 점수를 기록하고, 그 사이에 선을 긋는다. 무관한 문장도 점수가 꽤 높게 나와서 감으로 정하면 안 된다. | rag, 임베딩, 튜닝
+요청마다 임베딩하는 건 질문 하나뿐 | 게시글 임베딩은 미리 저장해두고, 요청이 오면 질문 하나만 임베딩해서 비교한다. 글이 수만 개 이하라면 전부와 비교해도 충분히 빠르다. | rag, 임베딩, 성능
+RETRIEVAL_DOCUMENT와 RETRIEVAL_QUERY | 게시글은 RETRIEVAL_DOCUMENT, 질문은 RETRIEVAL_QUERY로 task_type을 나눠 임베딩하면 검색 품질이 좋아진다. 출력 차원은 둘이 반드시 같아야 한다. | gemini, 임베딩, api
+google-genai에서 task_type을 넣는 위치 | 새 SDK는 키워드 인자가 아니라 config=types.EmbedContentConfig(task_type=...) 안에 넣는다. 인터넷 예제는 구버전 google-generativeai가 많으니 import 줄부터 확인하자. | gemini, python, sdk
+gemini-embedding-2에 리스트를 넣었더니 | 문자열 두 개를 리스트로 넣었는데 벡터가 하나만 나왔다. 여러 입력을 하나로 합쳐 임베딩한 것이다. 문자열마다 types.Content로 감싸니 글마다 벡터가 따로 나왔다. | gemini, 임베딩, 디버깅
+다른 모델의 벡터는 섞으면 안 된다 | 두 모델 모두 3072차원이라 섞여도 에러가 나지 않는다. 하지만 점수는 의미가 없어진다. model 필드를 저장해두고 검색할 때 같은 모델만 거르자. | 임베딩, gemini, 주의
+빠진 글만 임베딩하는 동기화 함수 | 컬렉션이 비었을 때만 채우면 새 글이나 중간에 실패한 글을 놓친다. 이미 임베딩된 post_id를 모아 $nin으로 빠진 글만 골라 채우도록 했다. | mongodb, rag, 동기화
+MongoDB의 $in과 $nin | $in은 값이 리스트 안에 있는 문서를, $nin은 리스트 안에 없는 문서를 찾는다. $nin은 필드 자체가 없는 문서도 결과에 포함하니 주의하자. | mongodb, 쿼리, 개념
+upsert로 중복 저장 막기 | 요청 두 개가 동시에 들어와도 update_one에 upsert=True를 쓰면 문서가 하나로 유지된다. post_id와 chunk_index에 고유 인덱스를 걸면 더 확실하다. | mongodb, 동시성, 인덱스
+get_collection은 None을 반환하지 않는다 | 컬렉션이 없어도 Collection 객체가 나오고, 첫 insert 때 실제로 생성된다. if collection: 처럼 쓰면 NotImplementedError가 나니 list_collection_names()로 확인하자. | pymongo, mongodb, python
+빈 리스트로 np.array를 만들면 | 임베딩이 하나도 없을 때 np.array([])는 (0,) 모양이 되어 axis=1 정규화에서 에러가 난다. docs가 비었는지 먼저 확인하고 응답을 돌려주자. | numpy, 에러, 예외처리
+post_id가 중복된 버그 | 오름차순 정렬 후 [0]을 꺼내고 1도 더하지 않아서 새 글이 기존 글과 같은 번호를 받았다. 가장 큰 번호를 가져와 1을 더하도록 고쳤다. | mongodb, 버그, 디버깅
+request.form.get은 괄호로 부른다 | request.form.get['query']라고 썼다가 'method' object is not subscriptable 에러를 만났다. get은 메서드라 괄호로 부르고, 빈 값이면 400을 돌려주게 했다. | flask, python, 에러
+API 응답에 벡터를 싣지 말자 | 검색 결과에 embedding 필드가 딸려 나가서 결과 하나에 응답이 40KB였다. post_id, text, score만 골라 보내니 100바이트도 되지 않았다. | api, 성능, rag
+응답 키 이름은 통일하자 | 어떤 API는 status, 어떤 API는 result로 실패를 알렸더니 프론트엔드 분기가 꼬였다. 성공과 실패 모두 같은 키를 쓰도록 맞췄다. | api, 설계, 협업
+.env.example에 진짜 키를 넣지 말자 | 마스킹했더라도 키의 앞뒤 글자가 남으면 위험하다. 예시 파일에는 자리표시자만 쓰고, 진짜 키는 .gitignore에 들어간 .env에만 둔다. | 보안, git, 환경변수
+load_dotenv는 .env를 어디서 찾을까 | 인자 없이 부르면 호출한 파일의 위치에서 위로 올라가며 .env를 찾는다. 다른 폴더에 있는 스크립트에서는 못 찾아서 경로를 직접 넘겨야 했다. | python, dotenv, 환경변수
+위험한 스크립트에는 확인 단계를 | reset_bulletin.py가 실행하자마자 모든 글을 지워서, yes를 입력해야만 삭제되도록 바꿨다. 실수 한 번으로 데이터를 날리는 일을 막을 수 있다. | python, 안전, 스크립트
+다크 모드 깜빡임 없애기 | 테마를 정하는 스크립트를 CSS보다 먼저 head에 넣고, localStorage 값이 없으면 시스템 설정을 따르게 했다. 페이지가 잠깐 밝게 번쩍이는 현상이 사라졌다. | frontend, bootstrap, 다크모드
+탭을 옮기면 질문이 사라져도 될까 | 라우트 탭이라 탭을 옮기면 RAG 질문 내용이 초기화된다. 게시글 기반의 일회성 질문이라 일단 저장하지 않기로 했다. 필요해지면 localStorage나 서버 저장을 쓰자. | rag, ux, 설계

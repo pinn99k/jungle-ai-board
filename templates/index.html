@@ -37,9 +37,23 @@
             </nav>
         </header>
 
-        <main class="container page-container py-4 py-md-5">
-            {% block content %}{% endblock %}
-        </main>
+<main class="container page-container py-4 py-md-5">
+    {% set tabs = [
+        ('show_posts', '게시판'),
+        ('show_rag',   'AI 질문'),
+    ] %}
+    <ul class="nav nav-tabs mb-4">
+        {% for endpoint, label in tabs %}
+        <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == endpoint %}active{% endif %}"
+               {% if request.endpoint == endpoint %}aria-current="page"{% endif %}
+               href="{{ url_for(endpoint) }}">{{ label }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% block content %}{% endblock %}
+</main>
 
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         <script src="{{ url_for('static', filename='js/ajax-form.js') }}"></script>

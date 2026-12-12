@@ -11,6 +11,7 @@ from db import db
 from routes.api import api_bp
 
 app = Flask(__name__)
+app.json.ensure_ascii = False
 app.secret_key = os.getenv('SECRET_KEY')
 app.register_blueprint(api_bp)
 
@@ -37,6 +38,11 @@ def show_one_post(post_id):
     post = articles.find_one({'post_id': post_id})
     # print(post)
     return render_template('posts_one.html', post=post)
+
+# RAG 탭 라우팅
+@app.route('/rag')
+def show_rag():
+    return render_template('rag.html')
 
 if __name__ == '__main__':
     app.run(debug=True)
