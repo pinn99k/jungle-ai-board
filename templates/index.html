@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>정글 AI 게시판</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+    <header class="header">
+        <h1>정글 AI 게시판</h1>
+        <nav class="nav">
+            <button type="button" id="nav-list" class="nav-btn active">게시글 목록</button>
+            <button type="button" id="nav-write" class="nav-btn">글쓰기</button>
+            <button type="button" id="nav-ai" class="nav-btn">AI 도우미</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- 1. 게시글 목록 화면 -->
+        <section id="list-section">
+            <div class="section-header">
+                <h2>게시글 목록</h2>
+                <span id="post-count"></span>
+            </div>
+            <!-- app.js가 /api/posts 결과를 여기에 렌더링 -->
+            <ul id="post-list" class="post-list"></ul>
+            <nav id="pagination" class="pagination" aria-label="페이지 이동"></nav>
+        </section>
+
+        <!-- 2. 게시글 상세 화면 (처음엔 숨김) -->
+        <section id="detail-section" class="hidden">
+            <button type="button" id="back-to-list" class="btn-secondary">← 목록으로</button>
+
+            <article id="post-detail" class="card">
+                <h2 id="detail-title"></h2>
+                <div class="meta">
+                    <span id="detail-author"></span>
+                    <span id="detail-date"></span>
+                </div>
+                <div id="detail-tags" class="tags"></div>
+                <p id="detail-body" class="post-body"></p>
+
+                <!-- 추후 Day 5에 연결할 AI 요약 버튼 자리 -->
+                <div class="ai-action">
+                    <button type="button" id="ai-summarize-btn" class="btn-ai">AI 요약</button>
+                    <div id="ai-summary-result" class="ai-box hidden"></div>
+                </div>
+            </article>
+
+            <section class="comments-section">
+                <h3>댓글 <span id="comment-count">0</span></h3>
+                <!-- app.js가 댓글 목록을 여기에 렌더링 -->
+                <ul id="comment-list" class="comment-list"></ul>
+
+                <!-- 댓글 작성 폼 -->
+                <form id="comment-form" class="form-card">
+                    <input type="text" id="comment-author" placeholder="작성자" required />
+                    <textarea id="comment-body" rows="3" placeholder="댓글을 입력하세요" required></textarea>
+                    <button type="submit" class="btn-primary">댓글 등록</button>
+                </form>
+            </section>
+        </section>
+
+        <!-- 3. 게시글 작성 화면 (처음엔 숨김) -->
+        <section id="write-section" class="hidden">
+            <h2>새 게시글 작성</h2>
+            <form id="post-form" class="form-card">
+                <label>
+                    제목
+                    <input type="text" id="post-title" placeholder="제목을 입력하세요" required />
+                </label>
+                <label>
+                    작성자
+                    <input type="text" id="post-author" placeholder="닉네임 (비우면 익명)" />
+                </label>
+                <label>
+                    태그 (쉼표로 구분)
+                    <input type="text" id="post-tags" placeholder="예: OS, 스레드, 문맥교환" />
+                </label>
+                <label>
+                    본문
+                    <textarea id="post-body" rows="8" placeholder="내용을 입력하세요" required></textarea>
+                </label>
+
+                <div class="form-actions">
+                    <!-- 추후 Day 5 통합 시나리오에 연결할 버튼 자리 -->
+                    <button type="button" id="ai-check-btn" class="btn-ai">AI로 점검</button>
+                    <button type="submit" class="btn-primary">게시글 저장</button>
+                </div>
+            </form>
+
+            <!-- AI 점검 결과 표시 영역 -->
+            <div id="ai-check-result" class="ai-box hidden"></div>
+        </section>
+
+        <!-- 4. AI 도우미 화면 (처음엔 숨김) -->
+        <section id="ai-section" class="hidden">
+            <h2>AI 도우미</h2>
+            <form id="ai-form" class="form-card">
+                <textarea id="ai-question" rows="3" placeholder="게시판 내용에 대해 궁금한 점을 물어보세요..." required></textarea>
+                <button type="submit" class="btn-primary">질문하기</button>
+            </form>
+
+            <div id="ai-answer-box" class="ai-box hidden">
+                <h3>AI 답변</h3>
+                <div id="ai-answer"></div>
+                <h4>참고 게시글</h4>
+                <ul id="ai-sources"></ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- HTML 요소들이 다 만들어진 뒤 app.js 실행 -->
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
