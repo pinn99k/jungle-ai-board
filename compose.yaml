@@ -1,0 +1,18 @@
+name: jungle-ai-board   # 폴더 이름(한글)으로는 이미지 이름을 만들 수 없어서 지정
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"   # 내 PC에서만. 디버그 모드라 같은 와이파이에 열지 않는다
+    volumes:
+      - .:/app            # 코드: Windows에서 고치면 컨테이너에 바로 보인다
+      - data:/data        # DB: 컨테이너 쪽 볼륨에 둔다
+    environment:
+      DB_PATH: /data/board.db
+    env_file:
+      - path: .env        # API 키는 나중에 여기에 (없어도 실행됨)
+        required: false
+
+volumes:
+  data:
