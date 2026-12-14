@@ -11,9 +11,9 @@ ans = input()
 if ans == 'yes':
     articles.delete_many({})
     embeddings.delete_many({})
+    post_id = 0
     with open('./datas/seed_posts.txt', 'rt', encoding='utf-8') as f:
-        for post_id in range(30):
-            line = f.readline()
+        for post_id, line in enumerate(f):
             title, body, tags = line.split('|')
             title = title.strip()
             body = body.strip()
@@ -27,6 +27,7 @@ if ans == 'yes':
                 'user': 'system',
                 'comments': []
             })
+            post_id += 1
     print('성공적으로 초기화되었습니다.')
 else:
     print('작업을 취소했습니다.')

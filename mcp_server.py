@@ -5,7 +5,9 @@ from zoneinfo import ZoneInfo
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from drafting import Draft, generate_draft
+from drafting import (Draft, PostSummary, TagRecommendation,
+                      generate_draft, recommend_tags, summarize_post)
+from embedding import find_similar
 
 from db import db
 
@@ -14,7 +16,7 @@ articles = db.get_collection('articles')
 
 mcp = MCPServer(
     "jungle-board",
-    instructions="정글 AI 게시판의 글을 검색·조회하고, 새 글 초안을 만든다.",
+    instructions="정글 AI 게시판의 글을 검색·조회·요약하고, 새 글의 초안·태그·비슷한 기존 글을 찾아준다.",
 )
 
 def _summary(a: dict) -> dict:
@@ -78,6 +80,36 @@ def draft_post(topic: str, notes: str = "") -> Draft:
     """주제와 메모로 새 게시글의 제목, 본문 구조(섹션 목록), 태그 초안을 만든다.
     태그는 게시판에 이미 있는 태그를 우선 재사용한다."""
     return generate_draft(topic, notes)
+
+# 4) 유사한 글 찾기
+@mcp.tool()
+def find_similar_posts(title: str, body: str, limit: int=5) -> list[dict]:
+    """제목(title)과 본문(body)를 받아서, 유사한 게시글을 찾는다.
+    게시글 후보는 limit으로 정한다. (기본값은 5개)
+    score는 코사인 유사도(0~1)이고, 0.90 이상만 돌려준다. 빈 목록이면 비슷한 글이 없는 것."""
+    if not (title and body):
+        raise ToolError('제목 또는 본문이 없습니다. 양식을 맞춰주세요.')
+    text = f'{title}\n\n{body}'
+    return find_similar(text, limit, 0.90)
+
+# 5) 제목·본문으로 태그 추천
+@mcp.tool()
+def recommend_post_tags(title: str, body: str) -> TagRecommendation:
+    """글의 제목과 본문을 읽고 태그 2~4개를 추천한다. 게시판의 기존 태그를 우선 재사용하고,
+    new_tags에는 추천 태그 중 게시판에 아직 없는 태그가 들어간다."""
+    if not (title.strip() and body.strip()):
+        raise ToolError("제목과 본문을 모두 보내주세요.")
+    return recommend_tags(title, body)
+
+# 6) 글과 댓글 요약
+@mcp.tool()
+def summarize_post_by_id(post_id: int) -> PostSummary:
+    """post_id 글의 본문을 요약(summary, key_points)하고 댓글 의견을 요약(comment_summary)한다.
+    원문 전체가 필요하면 get_post를 쓴다."""
+    a = articles.find_one({"post_id": post_id}, {"_id": 0})
+    if a is None:
+        raise ToolError(f"{post_id}번 글이 없습니다.")
+    return summarize_post(a)
 
 if __name__ == "__main__":
     if "--http" in sys.argv:

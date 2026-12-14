@@ -6,6 +6,7 @@ from google import genai
 from google.genai import types
 from drafting import generate_draft
 from agent import run_agent
+from embedding import sync_embeddings
 
 import random
 import numpy as np
@@ -83,39 +84,6 @@ def create_comment(post_id):
     if result.matched_count == 0:
         return jsonify({'message': '글이 없습니다', 'status': 'failure'}), 400
     return jsonify({'message': '댓글이 작성되었습니다', 'status': 'success'}), 201
-
-# 텍스트 하나 임베딩, 3072차원
-def embed_documents(texts, model):
-    result = client.models.embed_content(
-        model=model,
-        contents=[types.Content(parts=[types.Part(text=t)]) for t in texts],
-        config=types.EmbedContentConfig(
-            task_type='RETRIEVAL_DOCUMENT'
-        )
-    )
-    return [emb.values for emb in result.embeddings]
-
-# 임베딩하고 글 맞추기
-def sync_embeddings():
-    articles = db.get_collection('articles')
-    embeddings = db.get_collection('embeddings')
-
-    done = set(embeddings.distinct('post_id'))
-    missing = list(articles.find({'post_id': {'$nin': list(done)}},
-                                 {'_id': 0, 'post_id': 1, 'title': 1, 'body': 1}))
-    if not missing:
-        return 0
-
-    texts = [f"{a['title']}\n\n{a['body']}" for a in missing]
-    vectors = embed_documents(texts, MODEL)   # Gemini 호출 (RETRIEVAL_DOCUMENT)
-
-    for a, text, vec in zip(missing, texts, vectors):
-        embeddings.update_one(
-            {'post_id': a['post_id'], 'chunk_index': 0},
-            {'$set': {'text': text, 'embedding': vec, 'model': MODEL}},
-            upsert=True,
-        )
-    return len(missing)
 
 # RAG
 @api_bp.post('/rag/ask')
