@@ -11,6 +11,7 @@ COMMENT_MAX = 1000
 KEYWORD_MAX = 50
 SEARCH_LIMIT_MAX = 50
 SUGGEST_LIMIT_MAX = 10
+QUESTION_MAX = 300
 
 
 class ValidationError(Exception):
@@ -95,3 +96,8 @@ def clean_suggest(title, body, limit):
     if not title and not body:
         raise ValidationError("제목이나 본문 중 하나는 있어야 합니다")
     return title, body, _limit(limit, SUGGEST_LIMIT_MAX)
+
+
+def clean_question(question):
+    """RAG 질문을 검사하고 앞뒤 공백을 지워 돌려준다. 비었거나 너무 길면 ValidationError."""
+    return _text(question, "질문", QUESTION_MAX)

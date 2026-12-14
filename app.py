@@ -2,6 +2,7 @@ from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
 import db
+import rag
 from validate import ValidationError
 
 app = Flask(__name__)
@@ -41,6 +42,13 @@ def handle_validation_error(e):
     return jsonify(error=str(e)), 400
 
 
+@app.errorhandler(rag.AIUnavailable)
+def handle_ai_unavailable(e):
+    """Gemini 실패 · 시간 초과를 503 · 504 + {"error": 메시지}로 바꾼다. 외부 오류 원문은 밖에 내보내지 않는다."""
+    app.logger.warning("AI 호출 실패: %r", e.__cause__)
+    return jsonify(error=str(e)), e.status
+
+
 HTTP_MESSAGES = {404: "주소가 없습니다", 405: "허용되지 않은 요청 방식입니다"}
 
 
@@ -77,7 +85,7 @@ def page_write():
 
 @app.get("/assistant")
 def page_assistant():
-    """AI 도우미 화면 HTML을 보낸다. 실제 답변은 ④ RAG에서 연결한다."""
+    """AI 도우미 화면 HTML을 보낸다. 답변은 화면 JS가 /api/rag/ask로 받는다."""
     return app.send_static_file("assistant.html")
 
 
@@ -121,3 +129,10 @@ def create_comment(post_id):
     if comment is None:
         return jsonify(error="글이 없습니다"), 404
     return jsonify(comment), 201
+
+
+@app.post("/api/rag/ask")
+def rag_ask():
+    """게시판 글을 근거로 질문에 답한다. {"answer", "sources": [{id, title, score}]} (명세 7절)."""
+    data = json_body()
+    return jsonify(rag.ask(get_db(), data.get("question")))

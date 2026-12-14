@@ -25,10 +25,35 @@
   </main>
   <script src="/static/common.js"></script>
   <script>
-    // 묻기: ④ RAG에서 /api/rag/ask와 연결한다. 지금은 자리만.
-    document.getElementById("ask-form").addEventListener("submit", (event) => {
+    // 묻기: 질문을 /api/rag/ask로 보내고 답과 참고 글을 그린다. 글자는 모두 textContent로 (Q11).
+    const form = document.getElementById("ask-form");
+    const answer = document.getElementById("answer");
+    const sources = document.getElementById("sources");
+    const message = document.getElementById("message");
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      notReady(document.getElementById("message"), "④ RAG");
+      const button = form.querySelector("button");
+      button.disabled = true;
+      showMessage(message, "");
+      answer.textContent = "게시판을 찾아보고 답을 만드는 중...";
+      sources.replaceChildren();
+      try {
+        const data = await postJson("/api/rag/ask", { question: form.question.value });
+        answer.textContent = data.answer;
+        if (data.sources.length === 0) sources.append(el("li", "참고한 글 없음"));
+        for (const s of data.sources) {
+          const link = el("a", `[${s.id}] ${s.title}`);
+          link.href = `/posts/${s.id}`;
+          const item = el("li");
+          item.append(link, el("span", ` 관련도 ${s.score}`, "muted"));
+          sources.append(item);
+        }
+      } catch (e) {
+        answer.textContent = "";
+        showMessage(message, e.message);
+      } finally {
+        button.disabled = false;
+      }
     });
   </script>
 </body>

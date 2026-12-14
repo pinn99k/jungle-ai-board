@@ -65,3 +65,4 @@ button:disabled { opacity: 0.5; cursor: wait; }
 .message.info { color: var(--muted); background: var(--soft); }
 
 .answer { white-space: pre-wrap; color: var(--muted); }
+.muted { color: var(--muted); font-size: 0.9rem; }
