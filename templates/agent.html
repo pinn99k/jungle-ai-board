@@ -1,0 +1,37 @@
+{% extends 'index.html' %}
+{% block title %}AI 에이전트 · Smart Bulletin{% endblock %}
+{% block content %}
+<h1 class="h4 fw-bold mb-2">AI 에이전트</h1>
+<p class="text-body-secondary small mb-4">
+    에이전트가 MCP 서버의 도구(게시글 검색·조회·초안 생성)를 스스로 골라 쓰며 답해요.
+    답변 아래에서 어떤 도구를 불렀는지 볼 수 있어요.
+</p>
+
+<section class="card chat-card">
+    <!-- 대화 영역: 질문은 오른쪽, 답변은 왼쪽 말풍선으로 쌓여요 (rag-chat.js 재사용) -->
+    <div class="card-body chat-log" data-chat-log role="log" aria-live="polite" aria-label="AI 에이전트 대화">
+        <div class="chat-row bot">
+            <div class="chat-bubble">
+                <div class="chat-text">게시판을 직접 찾아보고 답해드려요. 글 검색, 특정 글 요약, 새 글 초안을 부탁해 보세요.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 질문 입력 -->
+    <div class="card-footer chat-footer">
+        <form action="{{ url_for('api.ask_agent') }}" method="post"
+              data-rag-form data-post-url="{{ url_for('show_posts') }}">
+            <div class="input-group">
+                <input type="text" class="form-control" name="query" maxlength="500"
+                       placeholder="예: flask 태그 글 중 최근 것 요약해줘"
+                       autocomplete="off" required aria-label="질문">
+                <button type="submit" class="btn btn-primary">보내기</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rag-chat.js') }}"></script>
+{% endblock %}

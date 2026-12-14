@@ -1,0 +1,58 @@
+{% extends 'index.html' %}
+{% block title %}새 글 작성 · Smart Bulletin{% endblock %}
+{% block content %}
+<a href="{{ url_for('show_posts') }}" class="back-link d-inline-block mb-3">← 목록으로</a>
+
+<h1 class="h4 fw-bold mb-4">새 글 작성</h1>
+
+<!-- 글쓰기: 성공하면 data-redirect 주소(게시판)로 이동해요 -->
+<section class="card">
+    <div class="card-body p-4">
+        <form action="{{ url_for('api.create_post') }}" method="post"
+              data-ajax-form data-error-message="글을 올리지 못했습니다."
+              data-redirect="{{ url_for('show_posts') }}">
+            <div class="mb-3">
+                <label for="title" class="form-label">제목</label>
+                <input type="text" class="form-control" id="title" name="title" maxlength="100" required>
+            </div>
+
+            <!-- AI 초안: 제목 칸을 주제로, 내용 칸을 메모로 보내서 제목·본문 구조·태그를 채워요 (draft.js) -->
+            <div class="draft-helper mb-3">
+                <div class="d-flex align-items-center justify-content-between gap-3">
+                    <p class="small text-body-secondary mb-0">
+                        제목에 주제를, 내용에 메모를 적고 누르면 제목·본문 구조·태그를 제안해요.
+                    </p>
+                    <button type="button" class="btn btn-outline-primary btn-sm text-nowrap"
+                            data-draft-button data-draft-url="{{ url_for('api.create_draft') }}">
+                        <span class="spinner-border spinner-border-sm me-1 d-none" aria-hidden="true" data-draft-spinner></span>
+                        <span data-draft-label>AI 초안 받기</span>
+                    </button>
+                </div>
+                <div class="alert alert-danger py-2 small mt-2 mb-0 d-none" role="alert" data-draft-error></div>
+                <p class="small mt-2 mb-0 d-none" role="status" data-draft-status>
+                    초안을 채웠어요. 내용을 다듬어서 올려 주세요.
+                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-draft-undo>되돌리기</button>
+                </p>
+            </div>
+
+            <div class="mb-3">
+                <label for="body" class="form-label">내용</label>
+                <textarea class="form-control" id="body" name="body" rows="12" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label for="tags" class="form-label">태그 <span class="text-body-secondary fw-normal">(선택)</span></label>
+                <input type="text" class="form-control" id="tags" name="tags" placeholder="쉼표로 구분 (예: flask, python)">
+            </div>
+            <div class="alert alert-danger py-2 small d-none" role="alert" data-form-error></div>
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{{ url_for('show_posts') }}" class="btn btn-danger">취소</a>
+                <button type="submit" class="btn btn-primary">글 올리기</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/draft.js') }}"></script>
+{% endblock %}

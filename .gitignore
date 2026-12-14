@@ -10,3 +10,6 @@ venv/
 # local data
 *.db
 *.sqlite3
+
+# local mcp config (machine-specific paths)
+.mcp.json

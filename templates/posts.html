@@ -1,33 +1,10 @@
 {% extends 'index.html' %}
 {% block title %}게시글 · Smart Bulletin{% endblock %}
 {% block content %}
-<h1 class="h4 fw-bold mb-4">게시글</h1>
-
-<!-- 글쓰기 -->
-<section class="card mb-5">
-    <div class="card-body p-4">
-        <h2 class="h6 fw-semibold mb-3">새 글 작성</h2>
-        <form action="{{ url_for('api.create_post') }}" method="post"
-              data-ajax-form data-error-message="글을 올리지 못했습니다.">
-            <div class="mb-3">
-                <label for="title" class="form-label">제목</label>
-                <input type="text" class="form-control" id="title" name="title" maxlength="100" required>
-            </div>
-            <div class="mb-3">
-                <label for="body" class="form-label">내용</label>
-                <textarea class="form-control" id="body" name="body" rows="5" required></textarea>
-            </div>
-            <div class="mb-3">
-                <label for="tags" class="form-label">태그 <span class="text-body-secondary fw-normal">(선택)</span></label>
-                <input type="text" class="form-control" id="tags" name="tags" placeholder="쉼표로 구분 (예: flask, python)">
-            </div>
-            <div class="alert alert-danger py-2 small d-none" role="alert" data-form-error></div>
-            <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-primary">글 올리기</button>
-            </div>
-        </form>
-    </div>
-</section>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4 fw-bold mb-0">게시글</h1>
+    <a href="{{ url_for('show_write') }}" class="btn btn-primary">글쓰기</a>
+</div>
 
 <!-- 글 목록 -->
 <section>
@@ -58,7 +35,7 @@
     {% else %}
     <div class="card">
         <div class="card-body text-center text-body-secondary py-5">
-            아직 게시글이 없어요. 첫 글을 올려 보세요.
+            아직 게시글이 없어요. <a href="{{ url_for('show_write') }}">첫 글을 올려 보세요.</a>
         </div>
     </div>
     {% endif %}

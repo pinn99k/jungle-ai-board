@@ -1,5 +1,5 @@
 from pymongo import MongoClient
-from flask import Flask, render_template
+from flask import Flask, render_template, url_for, redirect
 from dotenv import load_dotenv
 from zoneinfo import ZoneInfo
 
@@ -21,7 +21,7 @@ def datefmt(value):
 
 @app.route('/')
 def root():
-    return render_template('index.html')
+    return redirect('/posts')
 
 # 게시글 전체 목록 라우팅
 @app.route('/posts')
@@ -30,6 +30,11 @@ def show_posts():
     items = list(articles.find(projection={'_id': False}))
     # print(items)
     return render_template('posts.html', items=items)
+
+# 글쓰기 페이지 라우팅
+@app.route('/write')
+def show_write():
+    return render_template('posts_write.html')
 
 # 게시글 상세 라우팅
 @app.route('/posts/<int:post_id>')
@@ -43,6 +48,11 @@ def show_one_post(post_id):
 @app.route('/rag')
 def show_rag():
     return render_template('rag.html')
+
+# AI 에이전트 탭 라우팅
+@app.route('/agent')
+def show_agent():
+    return render_template('agent.html')
 
 if __name__ == '__main__':
     app.run(debug=True)

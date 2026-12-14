@@ -69,6 +69,20 @@ body {
     --bs-btn-focus-shadow-rgb: var(--color-primary-rgb);
 }
 
+.btn-outline-primary {
+    --bs-btn-color: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--color-primary);
+    --bs-btn-hover-border-color: var(--color-primary);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--color-primary-hover);
+    --bs-btn-active-border-color: var(--color-primary-hover);
+    --bs-btn-disabled-color: var(--color-primary);
+    --bs-btn-disabled-border-color: var(--color-primary);
+    --bs-btn-focus-shadow-rgb: var(--color-primary-rgb);
+}
+
 .form-control:focus {
     border-color: rgba(var(--color-primary-rgb), 0.5);
     box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-rgb), 0.15);
@@ -137,6 +151,14 @@ body {
 .comment:first-child {
     padding-top: 0;
     border-top: 0;
+}
+
+/* 글쓰기: AI 초안 받기 영역 */
+.draft-helper {
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--bs-tertiary-bg);
 }
 
 /* 목록으로 돌아가기 링크 */
@@ -215,6 +237,13 @@ body {
 
 .chat-source a:hover {
     text-decoration: underline;
+}
+
+/* 에이전트가 부른 도구 목록 */
+.chat-step code {
+    color: var(--color-text);
+    font-size: 0.8125rem;
+    word-break: break-all;
 }
 
 .chat-score {
