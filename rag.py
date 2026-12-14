@@ -2,6 +2,7 @@
 import hashlib
 import re
 import sys
+import threading
 
 import numpy as np
 
@@ -12,14 +13,17 @@ DIM = 768
 CHUNK_CHARS = 500  # 조각 하나의 최대 글자 수 (알려주기)
 
 _client = None
+_client_lock = threading.Lock()  # 동시에 처음 부르면 클라이언트가 둘 생기고, 버려진 쪽이 닫히며 다른 요청을 끊는다
+_sync_lock = threading.Lock()    # 동시 검색이 같은 글을 두 번 임베딩하지 않게 (한 프로세스 안에서만 막힘)
 
 
 def _gemini():
     """Gemini 클라이언트를 처음 쓸 때 한 번 만든다. 키는 환경 변수 GEMINI_API_KEY에서 SDK가 읽는다."""
     global _client
-    if _client is None:
-        from google import genai
-        _client = genai.Client()
+    with _client_lock:
+        if _client is None:
+            from google import genai
+            _client = genai.Client()
     return _client
 
 
@@ -73,6 +77,12 @@ def _doc_hash(document):
 
 def sync(conn):
     """색인을 원본 글에 맞춘다. 문서 지문이 바뀐 글만 다시 조각 내고 임베딩한다. 다시 한 글 수를 돌려준다."""
+    with _sync_lock:  # 앞 요청이 색인하는 동안 기다렸다가, 끝난 지문을 보고 판단한다
+        return _sync_locked(conn)
+
+
+def _sync_locked(conn):
+    """sync의 본체. 잠금을 잡은 상태에서만 부른다."""
     indexed = db.chunk_hashes(conn)
     todo = []  # (글, 지문, 조각들)
     for summary in db.list_posts(conn):
