@@ -1,4 +1,5 @@
 from flask import Flask, g, jsonify, request
+from werkzeug.exceptions import HTTPException
 
 import db
 from validate import ValidationError
@@ -38,6 +39,22 @@ def json_body():
 def handle_validation_error(e):
     """저장 규칙 위반을 400 + {"error": 메시지}로 바꾼다 (Q4)."""
     return jsonify(error=str(e)), 400
+
+
+HTTP_MESSAGES = {404: "주소가 없습니다", 405: "허용되지 않은 요청 방식입니다"}
+
+
+@app.errorhandler(HTTPException)
+def handle_http_error(e):
+    """Flask가 대신 내는 오류(없는 주소, 안 되는 방식 등)를 {"error": 메시지}로 바꾼다 (Q4)."""
+    return jsonify(error=HTTP_MESSAGES.get(e.code, e.name)), e.code
+
+
+@app.errorhandler(Exception)
+def handle_unexpected_error(e):
+    """예상 못 한 예외는 서버 로그에만 자세히 남기고, 밖에는 500 + 짧은 메시지만 준다."""
+    app.logger.exception("처리 못 한 예외")
+    return jsonify(error="서버 오류"), 500
 
 
 @app.get("/api/health")
