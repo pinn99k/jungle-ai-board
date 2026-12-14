@@ -151,6 +151,29 @@ def create_comment(conn, post_id, author, body):
     return {"id": cur.lastrowid, "author": author, "body": body, "created_at": created_at}
 
 
+def chunk_hashes(conn):
+    """색인된 글마다 문서 지문을 {글 번호: doc_hash}로 돌려준다. 색인 안 된 글은 빠진다."""
+    rows = conn.execute("SELECT DISTINCT post_id, doc_hash FROM chunks").fetchall()
+    return {row["post_id"]: row["doc_hash"] for row in rows}
+
+def replace_chunks(conn, post_id, doc_hash, chunks):
+    """글 하나의 조각을 지우고 새 조각으로 바꾼다. chunks = [(text, vector 바이트), ...]. 트랜잭션 하나."""
+    with conn:
+        conn.execute("DELETE FROM chunks WHERE post_id = ?", (post_id,))
+        conn.executemany(
+            "INSERT INTO chunks (post_id, seq, text, doc_hash, vector) VALUES (?, ?, ?, ?, ?)",
+            [(post_id, seq, text, doc_hash, vector) for seq, (text, vector) in enumerate(chunks)],
+        )
+
+def load_chunks(conn):
+    """모든 조각을 글 제목과 함께 돌려준다. vector는 바이트 그대로 (RAG 안에서만 쓰고 API로 내보내지 않는다)."""
+    rows = conn.execute(
+        "SELECT c.post_id, p.title, c.seq, c.text, c.vector "
+        "FROM chunks c JOIN posts p ON p.id = c.post_id ORDER BY c.post_id, c.seq"
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
 if __name__ == "__main__":
     conn = connect()
     init_db(conn)
