@@ -57,6 +57,30 @@ def handle_unexpected_error(e):
     return jsonify(error="서버 오류"), 500
 
 
+@app.get("/")
+def page_list():
+    """목록 화면 HTML을 보낸다. 데이터는 화면 JS가 /api/posts로 따로 받는다 (Q11)."""
+    return app.send_static_file("list.html")
+
+
+@app.get("/posts/<int:post_id>")
+def page_post(post_id):
+    """상세 화면 HTML을 보낸다. 글 번호는 화면 JS가 주소에서 읽는다."""
+    return app.send_static_file("post.html")
+
+
+@app.get("/write")
+def page_write():
+    """글쓰기 화면 HTML을 보낸다."""
+    return app.send_static_file("write.html")
+
+
+@app.get("/assistant")
+def page_assistant():
+    """AI 도우미 화면 HTML을 보낸다. 실제 답변은 ④ RAG에서 연결한다."""
+    return app.send_static_file("assistant.html")
+
+
 @app.get("/api/health")
 def health():
     """서버가 살아 있는지 확인용. 항상 {"ok": true}."""

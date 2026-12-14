@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 도우미 · AI 게시판</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">AI 게시판</a>
+    <nav><a href="/">목록</a><a href="/write">글쓰기</a><a href="/assistant">AI 도우미</a></nav>
+  </header>
+  <main>
+    <h1>AI 도우미</h1>
+    <form id="ask-form" class="form">
+      <textarea name="question" rows="3" placeholder="게시판에 묻고 싶은 것 (예: TCP 3-way handshake 설명한 글 있어?)"></textarea>
+      <button type="submit">묻기</button>
+    </form>
+    <p id="message" class="message" hidden></p>
+    <h2>답변</h2>
+    <div id="answer" class="answer">아직 질문이 없습니다</div>
+    <h2>참고 게시글</h2>
+    <ul id="sources"></ul>
+  </main>
+  <script src="/static/common.js"></script>
+  <script>
+    // 묻기: ④ RAG에서 /api/rag/ask와 연결한다. 지금은 자리만.
+    document.getElementById("ask-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      notReady(document.getElementById("message"), "④ RAG");
+    });
+  </script>
+</body>
+</html>
