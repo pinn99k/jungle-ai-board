@@ -1,4 +1,6 @@
-"""저장 전에 입력을 검사하고 정리한다. db.py의 저장 함수가 직접 부른다 (Q7)."""
+"""입력을 검사하고 정리한다. db.py의 저장 · 검색 함수가 첫 줄에서 직접 부른다 (Q7)."""
+
+from datetime import date
 
 TITLE_MAX = 100
 BODY_MAX = 5000
@@ -6,6 +8,9 @@ AUTHOR_MAX = 30
 TAG_MAX = 20
 TAGS_MAX = 5
 COMMENT_MAX = 1000
+KEYWORD_MAX = 50
+SEARCH_LIMIT_MAX = 50
+SUGGEST_LIMIT_MAX = 10
 
 
 class ValidationError(Exception):
@@ -52,3 +57,41 @@ def clean_comment(author, body):
     author = _text(author, "작성자", AUTHOR_MAX, required=False) or "익명"
     body = _text(body, "댓글", COMMENT_MAX)
     return author, body
+
+
+def _date(value, name):
+    """'YYYY-MM-DD' 날짜 글자를 검사해 같은 형식으로 돌려준다. 비어 있으면 None."""
+    if value in (None, ""):
+        return None
+    try:
+        return date.fromisoformat(value).isoformat()
+    except (TypeError, ValueError):
+        raise ValidationError(f"{name}은 YYYY-MM-DD 형식이어야 합니다 (예: 2026-12-14)")
+
+
+def _limit(value, max_value):
+    """결과 개수 한도가 1 이상 max_value 이하의 정수인지 검사한다."""
+    if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= max_value:
+        raise ValidationError(f"개수는 1~{max_value} 사이의 정수여야 합니다")
+    return value
+
+
+def clean_search(keyword, tag, since, until, limit):
+    """검색 조건을 검사하고 정리된 (keyword, tag, since, until, limit)를 돌려준다.
+    빈 조건은 None이 되어 그 조건으로는 거르지 않는다. 날짜는 서울 기준 날짜 (Q12)."""
+    keyword = _text(keyword, "검색어", KEYWORD_MAX, required=False) or None
+    tag = _text(tag, "태그", TAG_MAX, required=False) or None
+    since = _date(since, "시작일")
+    until = _date(until, "종료일")
+    if since and until and since > until:
+        raise ValidationError("시작일이 종료일보다 늦습니다")
+    return keyword, tag, since, until, _limit(limit, SEARCH_LIMIT_MAX)
+
+
+def clean_suggest(title, body, limit):
+    """태그 추천 입력을 검사하고 정리된 (title, body, limit)를 돌려준다. 제목과 본문이 둘 다 비면 안 된다."""
+    title = _text(title, "제목", TITLE_MAX, required=False)
+    body = _text(body, "본문", BODY_MAX, required=False)
+    if not title and not body:
+        raise ValidationError("제목이나 본문 중 하나는 있어야 합니다")
+    return title, body, _limit(limit, SUGGEST_LIMIT_MAX)

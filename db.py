@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sqlite3
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
@@ -56,33 +57,75 @@ def count_posts(conn):
     """저장된 글 개수를 돌려준다."""
     return conn.execute("SELECT COUNT(*) FROM posts").fetchone()[0]
 
+# 글 + 태그 배열을 한 번에 읽는 공통 조각. list_posts · search_posts · get_post가 같이 쓴다 (알려주기 #3)
+_TAGS_COLUMN = "json_group_array(t.name) FILTER (WHERE t.name IS NOT NULL) AS tags"
+_FROM_POSTS_WITH_TAGS = """
+    FROM posts p
+    LEFT JOIN post_tags pt ON pt.post_id = p.id
+    LEFT JOIN tags t ON t.id = pt.tag_id
+"""
+
+def _with_tags(row):
+    """조회한 줄을 dict로 바꾸고, JSON 글자로 온 태그를 파이썬 리스트로 바꾼다 (Q9)."""
+    return {**dict(row), "tags": json.loads(row["tags"])}
+
 def list_posts(conn):
     """글 목록을 최신순으로 돌려준다. 글마다 태그를 리스트로 붙이고, 본문은 뺀다."""
     rows = conn.execute(
+        "SELECT p.id, p.title, p.author, p.created_at, " + _TAGS_COLUMN
+        + _FROM_POSTS_WITH_TAGS
+        + "GROUP BY p.id ORDER BY p.id DESC"
+    ).fetchall()
+    return [_with_tags(row) for row in rows]
+
+def search_posts(conn, keyword=None, tag=None, since=None, until=None, limit=20):
+    """키워드(제목 · 본문), 태그, 작성일 범위로 글을 찾아 최신순으로 돌려준다. 빈 조건은 거르지 않는다.
+    입력이 규칙에 어긋나면 validate.ValidationError를 던진다."""
+    keyword, tag, since, until, limit = validate.clean_search(keyword, tag, since, until, limit)
+    # LIKE에서 %와 _는 "아무 글자"라는 명령이라, 검색어 속 글자는 글자 그대로 찾게 막는다
+    pattern = None
+    if keyword:
+        pattern = "%" + re.sub(r"([\\%_])", r"\\\1", keyword) + "%"
+    rows = conn.execute(
+        "SELECT p.id, p.title, p.author, p.created_at, " + _TAGS_COLUMN
+        + _FROM_POSTS_WITH_TAGS
+        + """
+        WHERE (:pattern IS NULL OR p.title LIKE :pattern ESCAPE '\\' OR p.body LIKE :pattern ESCAPE '\\')
+          AND (:tag IS NULL OR p.id IN (
+                SELECT pt2.post_id FROM post_tags pt2 JOIN tags t2 ON t2.id = pt2.tag_id
+                WHERE t2.name = :tag))
+          AND (:since IS NULL OR p.created_at >= :since)
+          AND (:until IS NULL OR p.created_at < date(:until, '+1 day'))
+        GROUP BY p.id ORDER BY p.id DESC LIMIT :limit
+        """,
+        {"pattern": pattern, "tag": tag, "since": since, "until": until, "limit": limit},
+    ).fetchall()
+    return [_with_tags(row) for row in rows]
+
+def suggest_tags(conn, title, body, limit=5):
+    """제목 · 본문에 이름이 나오는 기존 태그를 많이 쓰인 순으로 돌려준다. 새 태그는 지어내지 않는다.
+    영문 · 숫자 태그는 단어 경계로 맞춘다('C'가 'TCP' 안에서 걸리지 않게)."""
+    title, body, limit = validate.clean_suggest(title, body, limit)
+    text = f"{title}\n{body}".lower()
+    rows = conn.execute(
         """
-        SELECT p.id, p.title, p.author, p.created_at,
-               json_group_array(t.name) FILTER (WHERE t.name IS NOT NULL) AS tags
-        FROM posts p
-        LEFT JOIN post_tags pt ON pt.post_id = p.id
-        LEFT JOIN tags t ON t.id = pt.tag_id
-        GROUP BY p.id
-        ORDER BY p.id DESC
+        SELECT t.name, COUNT(pt.post_id) AS uses
+        FROM tags t LEFT JOIN post_tags pt ON pt.tag_id = t.id
+        GROUP BY t.id ORDER BY uses DESC, t.name
         """
     ).fetchall()
-    return [{**dict(row), "tags": json.loads(row["tags"])} for row in rows]
+    found = []
+    for row in rows:
+        if re.search(r"(?<![a-z0-9])" + re.escape(row["name"].lower()) + r"(?![a-z0-9])", text):
+            found.append({"name": row["name"], "uses": row["uses"]})
+    return found[:limit]
 
 def get_post(conn, post_id):
     """글 하나를 본문 · 태그 · 댓글(오래된 순)과 함께 돌려준다. 없으면 None."""
     row = conn.execute(
-        """
-        SELECT p.id, p.title, p.body, p.author, p.created_at,
-               json_group_array(t.name) FILTER (WHERE t.name IS NOT NULL) AS tags
-        FROM posts p
-        LEFT JOIN post_tags pt ON pt.post_id = p.id
-        LEFT JOIN tags t ON t.id = pt.tag_id
-        WHERE p.id = ?
-        GROUP BY p.id
-        """,
+        "SELECT p.id, p.title, p.body, p.author, p.created_at, " + _TAGS_COLUMN
+        + _FROM_POSTS_WITH_TAGS
+        + "WHERE p.id = ? GROUP BY p.id",
         (post_id,),
     ).fetchone()
     if row is None:
@@ -91,11 +134,7 @@ def get_post(conn, post_id):
         "SELECT id, author, body, created_at FROM comments WHERE post_id = ? ORDER BY id",
         (post_id,),
     ).fetchall()
-    return {
-        **dict(row),
-        "tags": json.loads(row["tags"]),
-        "comments": [dict(c) for c in comments],
-    }
+    return {**_with_tags(row), "comments": [dict(c) for c in comments]}
 
 def create_comment(conn, post_id, author, body):
     """글에 댓글을 저장하고 저장된 댓글을 돌려준다. 글이 없으면 저장하지 않고 None.
