@@ -1,0 +1,71 @@
+import json
+import os
+import sqlite3
+from pathlib import Path
+from datetime import datetime
+
+DB_PATH = os.environ.get("DB_PATH", "board.db")
+SCHEMA_PATH = Path(__file__).with_name("schema.sql")
+
+def connect():
+    """DB 파일을 열고 연결(conn)을 돌려준다. 행을 이름으로 읽고 외래 키 검사를 켠 상태."""
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    return conn
+
+def init_db(conn):
+    """schema.sql을 실행해 테이블과 색인을 만든다. 이미 있으면 그대로 둔다."""
+    conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+
+def create_post(conn, title, body, author, tags):
+    """글과 태그를 트랜잭션 하나로 저장하고 새 글 번호를 돌려준다.
+    없는 태그는 새로 만들고, 대소문자만 다른 태그는 기존 것을 쓴다."""
+    created_at = datetime.now().isoformat(timespec="seconds")
+    with conn:
+        cur = conn.execute(
+            "INSERT INTO posts (title, body, author, created_at) VALUES (?, ?, ?, ?)",
+            (title, body, author, created_at),
+        )
+        post_id = cur.lastrowid
+        for name in tags:
+            conn.execute(
+                "INSERT INTO tags (name) VALUES (?) ON CONFLICT(name) DO NOTHING",
+                (name,),
+            )
+            tag_id = conn.execute(
+                "SELECT id FROM tags WHERE name = ?", (name,)
+            ).fetchone()["id"]
+            conn.execute(
+                "INSERT INTO post_tags (post_id, tag_id) VALUES (?, ?) "
+                "ON CONFLICT DO NOTHING",
+                (post_id, tag_id),
+            )
+    return post_id
+
+def count_posts(conn):
+    """저장된 글 개수를 돌려준다."""
+    return conn.execute("SELECT COUNT(*) FROM posts").fetchone()[0]
+
+def list_posts(conn):
+    """글 목록을 최신순으로 돌려준다. 글마다 태그를 리스트로 붙이고, 본문은 뺀다."""
+    rows = conn.execute(
+        """
+        SELECT p.id, p.title, p.author, p.created_at,
+               json_group_array(t.name) FILTER (WHERE t.name IS NOT NULL) AS tags
+        FROM posts p
+        LEFT JOIN post_tags pt ON pt.post_id = p.id
+        LEFT JOIN tags t ON t.id = pt.tag_id
+        GROUP BY p.id
+        ORDER BY p.id DESC
+        """
+    ).fetchall()
+    return [{**dict(row), "tags": json.loads(row["tags"])} for row in rows]
+
+
+if __name__ == "__main__":
+    conn = connect()
+    init_db(conn)
+    rows = conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+    print(DB_PATH, [row["name"] for row in rows])
+    conn.close()
