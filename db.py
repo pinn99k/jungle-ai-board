@@ -2,12 +2,13 @@ import json
 import os
 import sqlite3
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 import validate
 
 DB_PATH = os.environ.get("DB_PATH", "board.db")
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
+SEOUL = timezone(timedelta(hours=9))  # 한국은 서머타임이 없어서 +9 고정 (Q12)
 
 def connect():
     """DB 파일을 열고 연결(conn)을 돌려준다. 행을 이름으로 읽고 외래 키 검사를 켠 상태."""
@@ -21,8 +22,8 @@ def init_db(conn):
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 def _now():
-    """서버 시각을 'YYYY-MM-DDTHH:MM:SS' 글자로 돌려준다. 저장 시각은 모두 이 함수로 정한다."""
-    return datetime.now().isoformat(timespec="seconds")
+    """서울 시각을 'YYYY-MM-DDTHH:MM:SS' 글자로 돌려준다 (Q12). 저장 시각은 모두 이 함수로 정한다."""
+    return datetime.now(SEOUL).strftime("%Y-%m-%dT%H:%M:%S")
 
 def create_post(conn, title, body, author, tags):
     """글과 태그를 트랜잭션 하나로 저장하고 새 글 번호를 돌려준다.
