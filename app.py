@@ -26,6 +26,14 @@ def close_db(exc):
         conn.close()
 
 
+def json_body():
+    """요청 본문을 JSON 객체(dict)로 돌려준다. JSON 객체가 아니면 ValidationError → 400."""
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        raise ValidationError("JSON 객체를 보내야 합니다")
+    return data
+
+
 @app.errorhandler(ValidationError)
 def handle_validation_error(e):
     """저장 규칙 위반을 400 + {"error": 메시지}로 바꾼다 (Q4)."""
@@ -55,12 +63,20 @@ def get_post(post_id):
 
 @app.post("/api/posts")
 def create_post():
-    """글을 저장하고, 저장된 글을 201로 돌려준다. 요청이 JSON 객체가 아니면 400."""
-    data = request.get_json(silent=True)
-    if not isinstance(data, dict):
-        return jsonify(error="JSON 객체를 보내야 합니다"), 400
+    """글을 저장하고, 저장된 글을 201로 돌려준다."""
+    data = json_body()
     conn = get_db()
     post_id = db.create_post(
         conn, data.get("title"), data.get("body"), data.get("author"), data.get("tags")
     )
     return jsonify(db.get_post(conn, post_id)), 201
+
+
+@app.post("/api/posts/<int:post_id>/comments")
+def create_comment(post_id):
+    """글에 댓글을 달고, 저장된 댓글을 201로 돌려준다. 글이 없으면 404."""
+    data = json_body()
+    comment = db.create_comment(get_db(), post_id, data.get("author"), data.get("body"))
+    if comment is None:
+        return jsonify(error="글이 없습니다"), 404
+    return jsonify(comment), 201

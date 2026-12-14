@@ -20,12 +20,16 @@ def init_db(conn):
     """schema.sql을 실행해 테이블과 색인을 만든다. 이미 있으면 그대로 둔다."""
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
+def _now():
+    """서버 시각을 'YYYY-MM-DDTHH:MM:SS' 글자로 돌려준다. 저장 시각은 모두 이 함수로 정한다."""
+    return datetime.now().isoformat(timespec="seconds")
+
 def create_post(conn, title, body, author, tags):
     """글과 태그를 트랜잭션 하나로 저장하고 새 글 번호를 돌려준다.
     없는 태그는 새로 만들고, 대소문자만 다른 태그는 기존 것을 쓴다.
     입력이 규칙에 어긋나면 저장하지 않고 validate.ValidationError를 던진다."""
     title, body, author, tags = validate.clean_post(title, body, author, tags)
-    created_at = datetime.now().isoformat(timespec="seconds")
+    created_at = _now()
     with conn:
         cur = conn.execute(
             "INSERT INTO posts (title, body, author, created_at) VALUES (?, ?, ?, ?)",
@@ -91,6 +95,20 @@ def get_post(conn, post_id):
         "tags": json.loads(row["tags"]),
         "comments": [dict(c) for c in comments],
     }
+
+def create_comment(conn, post_id, author, body):
+    """글에 댓글을 저장하고 저장된 댓글을 돌려준다. 글이 없으면 저장하지 않고 None.
+    입력이 규칙에 어긋나면 validate.ValidationError를 던진다."""
+    author, body = validate.clean_comment(author, body)
+    created_at = _now()
+    with conn:
+        if conn.execute("SELECT 1 FROM posts WHERE id = ?", (post_id,)).fetchone() is None:
+            return None
+        cur = conn.execute(
+            "INSERT INTO comments (post_id, author, body, created_at) VALUES (?, ?, ?, ?)",
+            (post_id, author, body, created_at),
+        )
+    return {"id": cur.lastrowid, "author": author, "body": body, "created_at": created_at}
 
 
 if __name__ == "__main__":

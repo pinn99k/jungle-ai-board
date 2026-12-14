@@ -5,6 +5,7 @@ BODY_MAX = 5000
 AUTHOR_MAX = 30
 TAG_MAX = 20
 TAGS_MAX = 5
+COMMENT_MAX = 1000
 
 
 class ValidationError(Exception):
@@ -44,3 +45,10 @@ def clean_post(title, body, author, tags):
     if len(cleaned) > TAGS_MAX:
         raise ValidationError(f"태그는 {TAGS_MAX}개까지 달 수 있습니다")
     return title, body, author, cleaned
+
+
+def clean_comment(author, body):
+    """댓글 입력을 검사하고 정리된 (author, body)를 돌려준다. 작성자가 비면 '익명'."""
+    author = _text(author, "작성자", AUTHOR_MAX, required=False) or "익명"
+    body = _text(body, "댓글", COMMENT_MAX)
+    return author, body
