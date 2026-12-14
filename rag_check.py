@@ -24,7 +24,6 @@ def main():
     """질문마다 키워드 두 방식(질문 전체, 핵심어)과 벡터 상위 3개를 한 줄씩 찍는다."""
     conn = db.connect()
     db.init_db(conn)
-    rag.sync(conn)
     for question, word, answer, kind in CASES:
         whole = ids(db.search_posts(conn, keyword=question, limit=5))
         core = ids(db.search_posts(conn, keyword=word, limit=5))

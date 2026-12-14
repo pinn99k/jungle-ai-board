@@ -51,6 +51,7 @@ def create_post(conn, title, body, author, tags):
                 "ON CONFLICT DO NOTHING",
                 (post_id, tag_id),
             )
+        _mark_for_index(conn, post_id)
     return post_id
 
 def count_posts(conn):
@@ -148,8 +149,24 @@ def create_comment(conn, post_id, author, body):
             "INSERT INTO comments (post_id, author, body, created_at) VALUES (?, ?, ?, ?)",
             (post_id, author, body, created_at),
         )
+        _mark_for_index(conn, post_id)  # 댓글도 RAG 문서의 일부라 다시 색인해야 한다
     return {"id": cur.lastrowid, "author": author, "body": body, "created_at": created_at}
 
+
+def _mark_for_index(conn, post_id):
+    """색인 메모를 적는다. 저장 트랜잭션 안에서만 부른다 (저장되면 메모도 반드시 남게). 이미 있으면 그대로."""
+    conn.execute("INSERT OR IGNORE INTO index_queue (post_id) VALUES (?)", (post_id,))
+
+def take_index_queue(conn):
+    """색인 메모를 전부 떼어 가며 글 번호 목록을 돌려준다. 지우기와 읽기가 한 문장이라 동시에 와도 한쪽만 가져간다."""
+    with conn:
+        rows = conn.execute("DELETE FROM index_queue RETURNING post_id").fetchall()
+    return [row["post_id"] for row in rows]
+
+def put_back_index_queue(conn, post_ids):
+    """색인에 실패한 글 번호를 메모로 되돌린다. 다음 검색이 다시 시도한다."""
+    with conn:
+        conn.executemany("INSERT OR IGNORE INTO index_queue (post_id) VALUES (?)", [(i,) for i in post_ids])
 
 def chunk_hashes(conn):
     """색인된 글마다 문서 지문을 {글 번호: doc_hash}로 돌려준다. 색인 안 된 글은 빠진다."""

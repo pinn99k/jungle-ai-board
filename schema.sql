@@ -38,3 +38,8 @@ CREATE TABLE IF NOT EXISTS chunks (
     vector   BLOB NOT NULL,
     PRIMARY KEY (post_id, seq)
 );
+
+-- 색인 메모 (Q18 outbox). 글 · 댓글 저장과 같은 트랜잭션에서 적고, 검색 요청이 떼어 가서 처리한다
+CREATE TABLE IF NOT EXISTS index_queue (
+    post_id INTEGER PRIMARY KEY REFERENCES posts(id) ON DELETE CASCADE
+);

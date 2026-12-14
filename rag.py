@@ -14,7 +14,6 @@ CHUNK_CHARS = 500  # 조각 하나의 최대 글자 수 (알려주기)
 
 _client = None
 _client_lock = threading.Lock()  # 동시에 처음 부르면 클라이언트가 둘 생기고, 버려진 쪽이 닫히며 다른 요청을 끊는다
-_sync_lock = threading.Lock()    # 동시 검색이 같은 글을 두 번 임베딩하지 않게 (한 프로세스 안에서만 막힘)
 
 
 def _gemini():
@@ -75,35 +74,43 @@ def _doc_hash(document):
     return hashlib.sha256(f"{MODEL}|{DIM}|{CHUNK_CHARS}|{document}".encode()).hexdigest()
 
 
-def sync(conn):
-    """색인을 원본 글에 맞춘다. 문서 지문이 바뀐 글만 다시 조각 내고 임베딩한다. 다시 한 글 수를 돌려준다."""
-    with _sync_lock:  # 앞 요청이 색인하는 동안 기다렸다가, 끝난 지문을 보고 판단한다
-        return _sync_locked(conn)
-
-
-def _sync_locked(conn):
-    """sync의 본체. 잠금을 잡은 상태에서만 부른다."""
-    indexed = db.chunk_hashes(conn)
-    todo = []  # (글, 지문, 조각들)
-    for summary in db.list_posts(conn):
-        post = db.get_post(conn, summary["id"])
-        document = to_document(post)
-        doc_hash = _doc_hash(document)
-        if indexed.get(post["id"]) != doc_hash:
-            todo.append((post, doc_hash, chunk(document)))
+def _index(conn, posts):
+    """글 목록을 조각 내고 임베딩해 chunks에 넣는다. 조각 전부를 요청 한 번에 보낸다. 색인한 글 수를 돌려준다."""
+    todo = [(post, to_document(post)) for post in posts]
+    todo = [(post, _doc_hash(doc), chunk(doc)) for post, doc in todo]
     if not todo:
         return 0
     texts = [c for _, _, pieces in todo for c in pieces]
     titles = [post["title"] for post, _, pieces in todo for _ in pieces]
-    vectors = iter(embed(texts, "document", titles))  # 바뀐 글의 조각 전부를 요청 한 번에
+    vectors = iter(embed(texts, "document", titles))
     for post, doc_hash, pieces in todo:
         db.replace_chunks(conn, post["id"], doc_hash, [(c, next(vectors).tobytes()) for c in pieces])
     return len(todo)
 
 
+def drain(conn):
+    """색인 메모(index_queue)를 떼어 가서 그 글만 색인한다 (Q18). 검색마다 부른다.
+    동시에 온 다른 요청은 빈 메모를 받고 기다리지 않는다. 실패하면 메모를 되돌리고 오류를 그대로 올린다."""
+    post_ids = db.take_index_queue(conn)
+    posts = [p for p in (db.get_post(conn, i) for i in post_ids) if p is not None]
+    try:
+        return _index(conn, posts)
+    except Exception:
+        db.put_back_index_queue(conn, post_ids)
+        raise
+
+
+def sync(conn):
+    """전체 대조: 모든 글의 문서 지문을 저장된 지문과 비교해 다른 글만 다시 색인한다.
+    메모가 빠진 경우 · 모델이나 조각 크기를 바꾼 경우의 복구용 (python rag.py). 검색 경로에서는 부르지 않는다."""
+    indexed = db.chunk_hashes(conn)
+    posts = [db.get_post(conn, p["id"]) for p in db.list_posts(conn)]
+    return _index(conn, [p for p in posts if indexed.get(p["id"]) != _doc_hash(to_document(p))])
+
+
 def search(conn, question, k=5):
     """질문과 뜻이 가까운 글 k개를 점수 높은 순으로 돌려준다. 글 점수 = 그 글 조각 중 가장 높은 점수."""
-    sync(conn)
+    drain(conn)
     rows = db.load_chunks(conn)
     if not rows:
         return []
@@ -120,7 +127,7 @@ def search(conn, question, k=5):
 if __name__ == "__main__":
     conn = db.connect()
     db.init_db(conn)
-    print("다시 색인한 글:", sync(conn))
+    print("전체 대조로 다시 색인한 글:", sync(conn))
     for hit in search(conn, " ".join(sys.argv[1:]) or "연결 맺을 때 왜 세 번이나 주고받아?"):
         print(hit["score"], hit["id"], hit["title"])
     conn.close()
