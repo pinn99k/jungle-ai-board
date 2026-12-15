@@ -6,10 +6,9 @@ from google import genai
 from google.genai import types
 from drafting import generate_draft
 from agent import run_agent
-from embedding import sync_embeddings
+from embedding import sync_embeddings, search_posts
 
 import random
-import numpy as np
 import logging
 
 api_bp = Blueprint('api', __name__, url_prefix='/api')
@@ -76,8 +75,9 @@ def get_one_post(post_id):
 # 댓글 하나 작성
 @api_bp.post('/posts/<int:post_id>/comment')
 def create_comment(post_id):
-    body = request.form.get('body')
-    print(body)
+    body = (request.form.get('body') or '').strip()
+    if not body:
+        return jsonify({'message': '댓글이 비었습니다', 'status': 'failure'}), 400
     
     articles = db.get_collection('articles')
     result = articles.update_one({ 'post_id': post_id }, {'$push': { 'comments': body }})
@@ -91,8 +91,8 @@ def ask_and_retrieve():
     query = (request.form.get('query') or '').strip()
     if not query:
         return jsonify({'message': '질문을 입력해주세요.', 'status': 'failure'}), 400
-    missing_count = sync_embeddings()
-    print(f'동기화 중 빠졌던 글 개수: {missing_count}')
+    new_chunks = sync_embeddings()
+    print(f'동기화 중 새로 임베딩한 청크(본문+댓글) 수: {new_chunks}')
     query_vec = client.models.embed_content(
         model=MODEL,
         contents=query,
@@ -100,24 +100,29 @@ def ask_and_retrieve():
             task_type='RETRIEVAL_QUERY'
         )
     )
-    
-    embeddings = db.get_collection('embeddings')
-    docs = list(embeddings.find({}, {'_id': 0, 'post_id': 1, 'text': 1, 'embedding': 1}))
-    if not docs:
+
+    if db.get_collection('embeddings').count_documents({}, limit=1) == 0:
         return jsonify({'message': '글이 없습니다.', 'status': 'failure'}), 400
-    M = np.array([d['embedding'] for d in docs])   # (게시글 수, 차원)
-    q = np.array(query_vec.embeddings[0].values)   # (차원,)
 
-    M = M / np.linalg.norm(M, axis=1, keepdims=True)
-    q = q / np.linalg.norm(q)
-    scores = M @ q                                 # 코사인 유사도
-
-    top = np.argsort(scores)[::-1][:5]
-    hits = [docs[i] | {'score': float(scores[i])} for i in top if scores[i] >= SIM_THRESHOLD]
+    # 청크(본문·댓글) 단위로 점수를 매기고 글마다 최고 점수만 남긴다
+    hits = search_posts(query_vec.embeddings[0].values, 5, SIM_THRESHOLD)
     if not hits:
         return jsonify({'answer': '관련된 게시글이 없어요.', 'sources': [], 'status': 'success'})
 
-    context = '\n\n'.join(f"[{h['post_id']}번 글]\n{h['text']}" for h in hits)
+    # 댓글 청크로 걸린 글도 본문을 함께 넘겨야 답변 근거가 생긴다
+    articles = db.get_collection('articles')
+    posts = {a['post_id']: a for a in articles.find(
+        {'post_id': {'$in': [h['post_id'] for h in hits]}},
+        {'_id': 0, 'post_id': 1, 'title': 1, 'body': 1})}
+
+    blocks = []
+    for h in hits:
+        p = posts.get(h['post_id'])
+        block = f"[{h['post_id']}번 글]\n" + (f"{p['title']}\n\n{p['body']}" if p else h['text'])
+        if h['chunk_index'] > 0:   # 댓글 청크: "제목\n\n[댓글] 내용"
+            block += '\n\n' + h['text'].split('\n\n', 1)[1]
+        blocks.append(block)
+    context = '\n\n'.join(blocks)
     prompt = f'[참고 글]\n{context}\n\n[질문]\n{query}'
 
     response = client.models.generate_content(
