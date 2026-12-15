@@ -9,6 +9,8 @@ import json
 import os
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from google.genai import types
@@ -26,6 +28,9 @@ TOOL_TIMEOUT_S = 5     # tool 하나
 CALLS_PER_STEP = 3     # 한 바퀴에 실행하는 tool 요청 수
 RESULT_CHARS = 1500    # tool 결과를 LLM에 넘길 때 자르는 길이
 LOG_PATH = Path(db.DB_PATH).with_name("agent_runs.jsonl")
+# Gemini 호출용 스레드. asyncio.run의 기본 스레드 풀은 끝날 때 남은 작업을 기다려서,
+# 시간 초과로 버린 호출 때문에 응답이 늦게 나간다 [깊게 2 d: 30초 한도인데 33.9초]. 따로 두면 기다리지 않는다
+_POOL = ThreadPoolExecutor(max_workers=8, thread_name_prefix="gemini")
 
 _REFS = {"type": "array", "items": {"type": "integer"}, "description": "근거로 쓴 게시글 번호. 모은 자료에 나온 번호만"}
 _NOTES = {"type": "string", "description": "실패한 도구 · 다 못 한 일과 그 이유. 없으면 빈 문자열"}
@@ -120,7 +125,10 @@ async def _run(request, kind, post_id):
             raise ai_error from None
         _log(state, "mcp_down", error=repr(e)[:300])
         raise rag.AIUnavailable("도구 서버(MCP)에 연결할 수 없습니다. 잠시 뒤 다시 시도해 주세요", 503) from e
-    result = await _finish(state, kind, task, stopped)
+    try:  # 정리도 남은 시간 안에서. 못 하면 코드가 최소 결과를 만든다 → 30초가 진짜 상한
+        result = await asyncio.wait_for(_finish(state, kind, task, stopped), max(1.0, _time_left(state)))
+    except TimeoutError:
+        result = _fallback_result(state, kind)
     out = {
         "run_id": state["run_id"], "type": kind, "type_label": KINDS[kind]["label"], "classified_by": classified_by,
         "result": result, "tools_used": state["tools_used"], "steps": steps, "stopped": stopped,
@@ -142,40 +150,54 @@ async def _classify(state, request):
 
 
 async def _collect(client, state, kind, task):
-    """모으기 루프. 바퀴마다 예산을 보고, Gemini가 고른 tool을 실행해 결과를 대화에 붙인다.
+    """모으기 루프. 바퀴마다 남은 시간 안에서 Gemini에 다음 tool을 묻고, 실행 결과를 대화에 붙인다.
     돌려주는 값: (멈춘 이유 또는 None, 돈 바퀴 수)."""
-    listed = (await client.list_tools()).tools
-    allowed = [t for t in listed if t.name in KINDS[kind]["tools"]]
-    decls = [types.FunctionDeclaration(name=t.name, description=t.description, parameters_json_schema=t.input_schema)
-             for t in allowed]
+    decls = await _declarations(client, kind)
     rules = LOOP_RULES.format(goal=KINDS[kind]["goal"], today=db._now()[:10])
     contents = [types.Content(role="user", parts=[types.Part(text=task)])]
-    calls_done = {}
-    force = None  # 다음 바퀴에 꼭 부르게 할 tool 이름들 (첫 바퀴는 아무 tool이나 하나: 명세 "최소 1회")
+    calls_done, force = {}, None  # force: 다음 바퀴에 꼭 부르게 할 tool 이름들
     for step in range(MAX_STEPS):
-        if time.perf_counter() - state["started"] > DEADLINE_S - FINISH_RESERVE_S:
+        left = _time_left(state, FINISH_RESERVE_S)
+        try:  # 바퀴 시작 때만 보면 진행 중인 호출이 한도를 넘긴다 [깊게 2 d에서 발견]
+            resp = await asyncio.wait_for(_gemini(state, f"step{step + 1}", contents, _step_config(rules, decls, step, force)), left)
+        except TimeoutError:
             return "deadline", step
-        calling = types.FunctionCallingConfig(mode="ANY" if step == 0 or force else "AUTO",
-                                              allowed_function_names=sorted(force) if force else None)
-        config = types.GenerateContentConfig(
-            system_instruction=rules, tools=[types.Tool(function_declarations=decls)],
-            tool_config=types.ToolConfig(function_calling_config=calling),
-            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-        )
-        resp = await _gemini(state, f"step{step + 1}", contents, config)
         calls = resp.function_calls or []
         contents.append(resp.candidates[0].content)
-        if not calls:
-            force = _missing_required(state, kind) if force is None else None
-            if not force:
-                return None, step + 1
-            _log(state, "force", step=step + 1, tools=sorted(force))
-            contents.append(types.Content(role="user", parts=[types.Part(text=f"끝내기 전에 {', '.join(sorted(force))}로 확인하라")]))
+        if calls:
+            force = None
+            replies = [await _run_tool(client, state, step, kind, c, calls_done) for c in calls[:CALLS_PER_STEP]]
+            contents.append(types.Content(role="user", parts=replies))
             continue
-        force = None
-        replies = [await _run_tool(client, state, step, kind, c, calls_done) for c in calls[:CALLS_PER_STEP]]
-        contents.append(types.Content(role="user", parts=replies))
+        force = _missing_required(state, kind)
+        if not force:
+            return None, step + 1
+        _log(state, "force", step=step + 1, tools=sorted(force))
+        contents.append(types.Content(role="user", parts=[types.Part(text=f"끝내기 전에 {', '.join(sorted(force))}로 확인하라")]))
     return "max_steps", MAX_STEPS
+
+
+async def _declarations(client, kind):
+    """MCP 서버의 tool 목록 중 이 유형에 열어 줄 것만 Gemini tool 선언으로 바꾼다 (최소 권한)."""
+    listed = (await client.list_tools()).tools
+    return [types.FunctionDeclaration(name=t.name, description=t.description, parameters_json_schema=t.input_schema)
+            for t in listed if t.name in KINDS[kind]["tools"]]
+
+
+def _step_config(rules, decls, step, force):
+    """한 바퀴의 Gemini 설정. 첫 바퀴는 tool을 꼭 하나(명세 "최소 1회"), force가 있으면 그 tool만 부르게 한다."""
+    calling = types.FunctionCallingConfig(mode="ANY" if step == 0 or force else "AUTO",
+                                          allowed_function_names=sorted(force) if force else None)
+    return types.GenerateContentConfig(
+        system_instruction=rules, tools=[types.Tool(function_declarations=decls)],
+        tool_config=types.ToolConfig(function_calling_config=calling),
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+    )
+
+
+def _time_left(state, reserve=0):
+    """요청 전체 한도(DEADLINE_S)에서 reserve를 뺀 남은 초. 0 이하면 바로 시간 초과로 다룬다."""
+    return max(0.0, DEADLINE_S - reserve - (time.perf_counter() - state["started"]))
 
 
 async def _run_tool(client, state, step, kind, call, calls_done):
@@ -229,11 +251,26 @@ async def _finish(state, kind, task, stopped):
     return result
 
 
+def _fallback_result(state, kind):
+    """정리 호출이 시간 안에 못 끝났을 때 코드가 만드는 결과. 칸 모양은 같고, 못 한 이유를 notes에 적는다."""
+    empty = {"string": "", "array": []}
+    result = {k: empty[v["type"]] for k, v in KINDS[kind]["schema"]["properties"].items()}
+    failed = [f"{u['name']}: {u['error']}" for u in state["tools_used"] if not u["ok"]]
+    result["refs"] = sorted(state["seen_ids"])[:3]
+    result["notes"] = f"시간 한도({DEADLINE_S}초) 안에 AI 정리를 마치지 못했습니다. 실패한 도구: {failed or '없음'}"
+    return result
+
+
 def _missing_required(state, kind):
     """이 유형이 끝내기 전에 꼭 불러야 하는데 아직 성공한 적 없는 tool 이름들.
-    고정할 단계는 코드가, 나머지 갈림길은 LLM이 (실무 질문 3). 한 번만 강제한다."""
+    고정할 단계는 코드가, 나머지 갈림길은 LLM이 (실무 질문 3). 요청 하나에 한 번만 강제한다:
+    tool이 계속 실패하면 강제가 매 바퀴 되풀이돼 한도까지 도는 것을 [깊게 2 c]에서 확인."""
+    if state.get("forced"):
+        return set()
     done = {u["name"] for u in state["tools_used"] if u["ok"]}
-    return KINDS[kind].get("required", set()) - done
+    missing = KINDS[kind].get("required", set()) - done
+    state["forced"] = bool(missing)
+    return missing
 
 
 def _remember_ids(state, data):
@@ -265,7 +302,7 @@ async def _gemini(state, label, contents, config):
     """Gemini 호출 하나(rag.generate_content: 503이면 예비 모델로 한 번 더). 동기 SDK를 스레드에서 돌려 MCP 연결의 비동기 루프를 막지 않는다.
     무료 등급은 응답 시간이 0.4~9초로 들쭉날쭉해서(실측) 호출마다 걸린 시간을 로그에 남긴다."""
     started = time.perf_counter()
-    resp = await asyncio.to_thread(rag.generate_content, contents, config)
+    resp = await asyncio.get_running_loop().run_in_executor(_POOL, partial(rag.generate_content, contents, config))
     _log(state, "llm", call=label, ms=round((time.perf_counter() - started) * 1000))
     return resp
 

@@ -81,21 +81,29 @@ function renderAgent(box, data) {
     row.append(el("strong", `${AGENT_LABELS[key]}: `), Array.isArray(value) ? tagList(value) : value);
     box.append(row);
   }
-  if (data.result.refs.length) {
-    const refs = el("p");
-    refs.append(el("strong", "참고 글: "));
-    for (const id of data.result.refs) {
-      const link = el("a", `[${id}] `);
-      link.href = `/posts/${id}`;
-      refs.append(link);
-    }
-    box.append(refs);
-  }
+  if (data.result.refs.length) box.append(agentRefs(data.result.refs));
   if (data.result.notes) box.append(el("p", `못 한 일: ${data.result.notes}`, "message info"));
   if (data.stopped) box.append(el("p", `한도에 닿아 멈춤: ${data.stopped}`, "message info"));
-  const tools = el("ul", null, "muted");
-  for (const t of data.tools_used) {
-    tools.append(el("li", `${t.ok ? "✓" : "✗"} ${t.name}(${JSON.stringify(t.args)})${t.error ? " → " + t.error : ""}`));
+  box.append(el("strong", "사용한 도구"), agentTools(data.tools_used));
+}
+
+/** 참고 글 번호들을 상세 화면 링크 줄로 만든다. */
+function agentRefs(refs) {
+  const row = el("p");
+  row.append(el("strong", "참고 글: "));
+  for (const id of refs) {
+    const link = el("a", `[${id}] `);
+    link.href = `/posts/${id}`;
+    row.append(link);
   }
-  box.append(el("strong", "사용한 도구"), tools);
+  return row;
+}
+
+/** 사용한 도구 목록: ✓/✗, 이름(인자), 실패 이유. */
+function agentTools(tools) {
+  const list = el("ul", null, "muted");
+  for (const t of tools) {
+    list.append(el("li", `${t.ok ? "✓" : "✗"} ${t.name}(${JSON.stringify(t.args)})${t.error ? " → " + t.error : ""}`));
+  }
+  return list;
 }
