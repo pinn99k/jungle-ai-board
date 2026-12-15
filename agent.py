@@ -81,6 +81,7 @@ KINDS = {
         "schema": _schema(
             summary={"type": "string", "description": "이번 주 흐름 요약. 3문장 이내"},
             topics={"type": "array", "items": {"type": "string"}, "description": "많이 나온 주제, 많은 순"},
+            refs={"type": "array", "items": {"type": "integer"}, "description": "주제마다 대표 글 번호, 최대 5개"},
         ),
     },
 }
