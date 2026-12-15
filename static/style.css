@@ -66,3 +66,4 @@ button:disabled { opacity: 0.5; cursor: wait; }
 
 .answer { white-space: pre-wrap; color: var(--muted); }
 .muted { color: var(--muted); font-size: 0.9rem; }
+#check, #summary { margin-top: 8px; }

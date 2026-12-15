@@ -15,8 +15,10 @@
     <h1>AI 도우미</h1>
     <form id="ask-form" class="form">
       <textarea name="question" rows="3" placeholder="게시판에 묻고 싶은 것 (예: TCP 3-way handshake 설명한 글 있어?)"></textarea>
-      <button type="submit">묻기</button>
+      <button type="submit">묻기 (RAG)</button>
+      <button id="agent-btn" type="button">Agent에게 맡기기</button>
     </form>
+    <section id="agent" class="ai-box" hidden></section>
     <p id="message" class="message" hidden></p>
     <h2>답변</h2>
     <div id="answer" class="answer">아직 질문이 없습니다</div>
@@ -55,6 +57,10 @@
         button.disabled = false;
       }
     });
+    // Agent에게 맡기기: 유형을 안 보내서 AI가 분류한다 (qa · check · summary · report)
+    const agentBtn = document.getElementById("agent-btn");
+    agentBtn.addEventListener("click", () =>
+      runAgent(document.getElementById("agent"), agentBtn, { request: form.question.value }));
   </script>
 </body>
 </html>

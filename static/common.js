@@ -49,7 +49,53 @@ function showMessage(node, text, kind = "error") {
   node.hidden = !text;
 }
 
-/** 아직 연결 안 된 AI 버튼을 눌렀을 때, 어느 단계에서 연결되는지 알린다. */
-function notReady(node, stage) {
-  showMessage(node, `아직 연결되지 않았습니다 (${stage} 단계에서 연결)`, "info");
+const AGENT_LABELS = {
+  answer: "답", duplicate: "중복 가능성", reason: "이유", title: "추천 제목", tags: "추천 태그",
+  summary: "요약", points: "논점", topics: "많이 나온 주제",
+};
+
+/** Agent에 요청을 보내고 결과를 box에 그린다. 기다리는 동안 버튼을 잠근다. 성공하면 응답 데이터를 돌려준다. */
+async function runAgent(box, button, payload) {
+  button.disabled = true;
+  box.hidden = false;
+  box.replaceChildren(el("p", "Agent가 도구를 고르며 자료를 모으는 중... (10~30초)", "muted"));
+  try {
+    const data = await postJson("/api/agent/run", payload);
+    renderAgent(box, data);
+    return data;
+  } catch (e) {
+    box.replaceChildren(el("p", e.message, "message error"));
+    return null;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/** Agent 응답을 그린다: 유형 → 결과 칸들 → 참고 글 → 못 한 일 → 사용한 도구 목록(명세). 글자는 모두 textContent. */
+function renderAgent(box, data) {
+  const how = data.classified_by === "button" ? "버튼" : "AI 분류";
+  box.replaceChildren(el("p", `유형: ${data.type_label} (${how}) · ${data.steps}바퀴 · ${(data.ms / 1000).toFixed(1)}초`, "muted"));
+  for (const [key, value] of Object.entries(data.result)) {
+    if (!(key in AGENT_LABELS) || value == null || value.length === 0) continue;
+    const row = el("p");
+    row.append(el("strong", `${AGENT_LABELS[key]}: `), Array.isArray(value) ? tagList(value) : value);
+    box.append(row);
+  }
+  if (data.result.refs.length) {
+    const refs = el("p");
+    refs.append(el("strong", "참고 글: "));
+    for (const id of data.result.refs) {
+      const link = el("a", `[${id}] `);
+      link.href = `/posts/${id}`;
+      refs.append(link);
+    }
+    box.append(refs);
+  }
+  if (data.result.notes) box.append(el("p", `못 한 일: ${data.result.notes}`, "message info"));
+  if (data.stopped) box.append(el("p", `한도에 닿아 멈춤: ${data.stopped}`, "message info"));
+  const tools = el("ul", null, "muted");
+  for (const t of data.tools_used) {
+    tools.append(el("li", `${t.ok ? "✓" : "✗"} ${t.name}(${JSON.stringify(t.args)})${t.error ? " → " + t.error : ""}`));
+  }
+  box.append(el("strong", "사용한 도구"), tools);
 }

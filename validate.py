@@ -12,6 +12,8 @@ KEYWORD_MAX = 50
 SEARCH_LIMIT_MAX = 50
 SUGGEST_LIMIT_MAX = 10
 QUESTION_MAX = 300
+SIMILAR_LIMIT_MAX = 10
+REQUEST_MAX = 3000
 
 
 class ValidationError(Exception):
@@ -101,3 +103,20 @@ def clean_suggest(title, body, limit):
 def clean_question(question):
     """RAG 질문을 검사하고 앞뒤 공백을 지워 돌려준다. 비었거나 너무 길면 ValidationError."""
     return _text(question, "질문", QUESTION_MAX)
+
+
+def clean_similar(question, limit):
+    """의미 검색 입력을 검사한다. 질문은 clean_question 규칙, limit은 1~10."""
+    return clean_question(question), _limit(limit, SIMILAR_LIMIT_MAX)
+
+
+def clean_agent(request, kind, post_id, kinds):
+    """Agent 요청을 검사한다. request는 3000자까지(글 초안이 들어옴), kind는 kinds 중 하나 또는 비움, post_id는 양의 정수 또는 비움."""
+    request = _text(request, "요청", REQUEST_MAX)
+    if kind in (None, ""):
+        kind = None
+    elif kind not in kinds:
+        raise ValidationError(f"유형은 {', '.join(kinds)} 중 하나여야 합니다")
+    if post_id is not None and (isinstance(post_id, bool) or not isinstance(post_id, int) or post_id < 1):
+        raise ValidationError("글 번호는 1 이상의 정수여야 합니다")
+    return request, kind, post_id

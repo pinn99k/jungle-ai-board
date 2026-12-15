@@ -1,6 +1,7 @@
 from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
+import agent
 import db
 import rag
 from validate import ValidationError
@@ -136,3 +137,10 @@ def rag_ask():
     """게시판 글을 근거로 질문에 답한다. {"answer", "sources": [{id, title, score}]} (명세 7절)."""
     data = json_body()
     return jsonify(rag.ask(get_db(), data.get("question")))
+
+
+@app.post("/api/agent/run")
+def agent_run():
+    """자연어 요청을 Agent로 처리한다. type을 주면(버튼) 분류를 건너뛴다. 결과 · 사용한 tool 목록 · 바퀴 수를 돌려준다."""
+    data = json_body()
+    return jsonify(agent.run(data.get("request"), data.get("type"), data.get("post_id")))

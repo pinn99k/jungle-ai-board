@@ -1,16 +1,21 @@
-"""게시판 기능을 AI 앱이 부를 수 있는 MCP tool로 내놓는 서버. stdio로 돈다 (Q13 · Q14).
+"""게시판 기능을 AI 앱이 부를 수 있는 MCP tool로 내놓는 서버 (Q13 · Q14 · Q20).
 
-AI 앱(host)이 이 파일을 자식 프로세스로 띄우고, 표준입출력 파이프로 JSON-RPC를 주고받는다.
+두 가지로 띄운다.
+- `python mcp_server.py`: stdio. AI 앱이 자식 프로세스로 띄우고 표준입출력 파이프로 JSON-RPC를 주고받는다.
+- `python mcp_server.py --http`: Streamable HTTP. 따로 떠 있는 서버(compose의 mcp)에 우리 Agent와 외부 AI 앱이 URL로 붙는다.
 데이터는 Flask와 같은 db.py로 읽는다 (Q3 · Q10). Flask가 꺼져 있어도 동작한다.
 """
 import json
+import sys
 import time
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.transport_security import TransportSecuritySettings
 
 import db
+import rag
 from validate import ValidationError
 
 LOG_PATH = Path(db.DB_PATH).with_name("mcp_calls.jsonl")
@@ -43,7 +48,7 @@ def _call(tool, args, work):
     conn = db.connect()
     try:
         result = work(conn)
-    except (ValidationError, ToolError) as e:
+    except (ValidationError, ToolError, rag.AIUnavailable) as e:
         _log(tool, args, started, error=str(e))
         raise ToolError(str(e)) from e
     except Exception as e:
@@ -92,5 +97,22 @@ def suggest_tags(title: str = "", body: str = "", limit: int = 5) -> list[dict]:
     return _call("suggest_tags", args, lambda conn: db.suggest_tags(conn, **args))
 
 
+@mcp.tool()
+def search_similar(question: str, limit: int = 5) -> list[dict]:
+    """질문과 뜻이 비슷한 게시글을 의미 검색(임베딩)으로 찾는다. 낱말이 달라도 찾는다.
+    결과마다 글 번호, 제목, 관련도(0~1, 0.68 미만은 관련 약함), 가장 비슷한 부분(chunk)을 준다. limit: 1~10.
+    """
+    args = {"question": question, "limit": limit}
+    return _call("search_similar", args, lambda conn: rag.search_checked(conn, question, limit))
+
+
+HTTP_PORT = 8001
+
 if __name__ == "__main__":
-    mcp.run()  # 기본값 stdio
+    if "--http" in sys.argv:
+        # 컨테이너 밖(내 PC)과 compose 안(app → mcp)에서 오는 Host만 받는다. DNS 리바인딩 방어는 켠 채로
+        hosts = [f"{h}:{HTTP_PORT}" for h in ("localhost", "127.0.0.1", "mcp")]
+        mcp.run("streamable-http", host="0.0.0.0", port=HTTP_PORT,
+                transport_security=TransportSecuritySettings(allowed_hosts=hosts, allowed_origins=[]))
+    else:
+        mcp.run()  # stdio

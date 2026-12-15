@@ -56,5 +56,8 @@ async function submitComment(event) {
 }
 
 $("comment-form").addEventListener("submit", submitComment);
-$("summary-btn").addEventListener("click", () => notReady($("summary"), "④ RAG · ⑤ Agent"));
+$("summary-btn").addEventListener("click", () => {
+  const postId = Number(location.pathname.split("/").pop());
+  runAgent($("summary"), $("summary-btn"), { request: "이 게시글의 댓글 흐름을 정리해줘", type: "summary", post_id: postId });
+});
 loadPost();

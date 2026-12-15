@@ -15,6 +15,7 @@ MODEL = "gemini-embedding-2"
 DIM = 768
 CHUNK_CHARS = 500  # 조각 하나의 최대 글자 수 (알려주기)
 GEN_MODEL = "gemini-3.5-flash-lite"  # 답 생성 (Q17). 실측 0.8~1.3초
+GEN_FALLBACK = "gemini-3.1-flash-lite"  # GEN_MODEL이 503(수요 폭주)일 때 한 번 더. 같은 무료 등급, 실측 0.6~1.2초
 THRESHOLD = 0.68  # 근거 부족 1겹 [깊게 4]. 실측 16개: 관련 글 있는 질문 1등 0.72~0.80, 없는 질문 1등 0.58~0.63
 CONTEXT_K = 3     # LLM에 넘기는 글 수
 TIMEOUT_MS = 15000  # Gemini 요청 하나의 시간 제한. SDK가 재시도하면 그만큼 더 걸릴 수 있다
@@ -156,15 +157,30 @@ def search(conn, question, k=5):
     return sorted(best.values(), key=lambda h: h["score"], reverse=True)[:k]
 
 
+def search_checked(conn, question, k):
+    """밖(MCP tool)에서 온 질문으로 검색한다. 입력 검사를 거친 뒤 search. 조각은 500자 그대로."""
+    question, k = validate.clean_similar(question, k)
+    return search(conn, question, k)
+
+
+def generate_content(contents, config):
+    """답 생성 호출. GEN_MODEL이 서버 쪽 오류(503 수요 폭주 등)면 GEN_FALLBACK으로 한 번 더 부른다.
+    실측(2026-12-15): 같은 시각에 3.5-flash-lite만 503, 3.1-flash-lite는 응답. 실패 번역은 _guard가 한다."""
+    def call():
+        try:
+            return _gemini().models.generate_content(model=GEN_MODEL, contents=contents, config=config)
+        except errors.ServerError as e:
+            print(f"{GEN_MODEL} 실패, {GEN_FALLBACK}로 다시: {e.code}", file=sys.stderr)
+            return _gemini().models.generate_content(model=GEN_FALLBACK, contents=contents, config=config)
+    return _guard(call)
+
+
 def generate(question, hits):
     """고른 글 원문과 질문을 Gemini에 보내 답 글자를 받는다. 규칙은 system_instruction에, 자료는 contents에."""
     from google.genai import types
     posts = "\n\n".join(f"[{h['id']}] {h['title']}\n{h['chunk']}" for h in hits)
-    result = _guard(lambda: _gemini().models.generate_content(
-        model=GEN_MODEL,
-        contents=f"게시글:\n{posts}\n\n질문: {question}",
-        config=types.GenerateContentConfig(system_instruction=SYSTEM),
-    ))
+    result = generate_content(f"게시글:\n{posts}\n\n질문: {question}",
+                              types.GenerateContentConfig(system_instruction=SYSTEM))
     return (result.text or "").strip() or "답을 만들지 못했습니다. 질문을 바꿔 다시 시도해 주세요."
 
 
