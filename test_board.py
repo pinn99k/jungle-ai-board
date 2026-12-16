@@ -123,6 +123,57 @@ class BoardTests(unittest.TestCase):
         self.assertEqual(self.client.post("/api/agent/run", json={"request": " "}).status_code, 400)
         self.assertEqual(self.client.post("/api/posts", json={"title": 4}).status_code, 400)
 
+    def test_response_cache_survives_restart_and_skips_all_ai_calls(self):
+        question = {"question": "BFS와 DFS는 언제 쓰나요?"}
+        first = self.client.post("/api/rag/ask", json=question).json
+        self.assertFalse(first.pop("cache_hit"))
+        self.assertTrue(first["sources"])
+        app = create_app(db_path=self.db_path, ai_mode="demo")
+        rag = app.extensions["board_services"].rag
+        with patch.object(rag, "search") as search, patch.object(rag.ai, "embed") as embed, \
+                patch.object(rag.ai, "complete") as complete:
+            again = app.test_client().post("/api/rag/ask", json=question).json
+            self.assertTrue(again.pop("cache_hit"))
+            self.assertEqual(first, again)
+            search.assert_not_called()
+            embed.assert_not_called()
+            complete.assert_not_called()
+        rag.threshold = 0.01
+        self.assertFalse(rag.ask(question["question"])["cache_hit"])
+
+    def test_response_cache_invalidated_by_post_and_comment_changes(self):
+        rag = self.services.rag
+        board = self.services.board
+        question = "BFS와 DFS는 언제 쓰나요?"
+        for sql in (
+            "INSERT INTO posts SELECT 999, title, body, author, tags, created_at FROM posts LIMIT 1",
+            "UPDATE posts SET title = 'changed' WHERE id = 999",
+            "INSERT INTO comments (post_id, author, body, created_at) VALUES (999,'a','b','c')",
+            "UPDATE comments SET body = 'changed' WHERE post_id = 999",
+            "DELETE FROM comments WHERE post_id = 999",
+            "DELETE FROM posts WHERE id = 999",
+        ):
+            self.assertFalse(rag.ask(question)["cache_hit"])
+            self.assertTrue(rag.ask(question)["cache_hit"])
+            with board.connect() as db:
+                db.execute(sql)
+        self.assertFalse(rag.ask(question)["cache_hit"])
+
+    def test_change_during_generation_does_not_restore_stale_answer(self):
+        rag = self.services.rag
+        question = "BFS와 DFS는 언제 쓰나요?"
+        generate = rag._answer
+
+        def change_board(q):
+            result = generate(q)
+            rag.board.add_comment(1, {"body": "새 댓글"})
+            return result
+
+        with patch.object(rag, "_answer", side_effect=change_board):
+            self.assertTrue(rag.ask(question)["sources"])
+        self.assertFalse(rag.ask(question)["cache_hit"])
+        self.assertTrue(rag.ask(question)["cache_hit"])
+
     def test_openai_grounding_contract_and_missing_key(self):
         app = create_app(db_path=self.db_path, ai_mode="openai")
         client = app.test_client()
@@ -140,7 +191,9 @@ class BoardTests(unittest.TestCase):
             with patch.object(services.ai, "complete", return_value={
                 "answer": "출처를 확인할 수 없습니다. [999]", "source_ids": [999], "insufficient": False,
             }):
-                self.assertTrue(client.post("/api/rag/ask", json=question).json["insufficient"])
+                other = {"question": "스레드는 무엇을 공유하나요?"}
+                self.assertTrue(client.post("/api/rag/ask", json=other).json["insufficient"])
+                self.assertFalse(client.post("/api/rag/ask", json=other).json["cache_hit"])
 
     def test_mcp_stdio_handshake_tools_and_errors(self):
         def message(method, request_id=None, **params):

@@ -1,10 +1,12 @@
 """Build current document chunks, retrieve evidence, and answer with source IDs."""
 
 import hashlib
+import json
 import os
 import re
 
 from ai import AIError, terms
+from response_cache import ResponseCache
 
 CHUNK_SIZE = 600
 OVERLAP = 90
@@ -67,6 +69,7 @@ class RAG:
     def __init__(self, board, ai):
         self.board = board
         self.ai = ai
+        self.responses = ResponseCache(board)
         self.threshold = float(os.getenv(
             "BOARD_MIN_SCORE", "0.25" if ai.mode == "demo" else "0.32"
         ))
@@ -97,6 +100,20 @@ class RAG:
         return scores[:top_k]
 
     def ask(self, question):
+        # Bump the version when prompt or retrieval semantics change.
+        key = ("rag-v1", self.ai.mode, self.ai.cache_model, self.ai.chat_model,
+               self.threshold, CHUNK_SIZE, OVERLAP, TOP_K, question)
+        digest = hashlib.sha256(json.dumps(key).encode()).hexdigest()
+        revision, cached = self.responses.lookup(digest)
+        if cached is not None:
+            return {**cached, "cache_hit": True}
+
+        result = self._answer(question)
+        if not result["insufficient"]:
+            self.responses.store(digest, revision, result)
+        return {**result, "cache_hit": False}
+
+    def _answer(self, question):
         chunks = self.search(question)
         empty = {"answer": INSUFFICIENT, "sources": [], "insufficient": True, "mode": self.ai.mode}
         if not chunks:

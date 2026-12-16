@@ -55,7 +55,7 @@ $env:OPENAI_API_KEY = "<OpenAI API 키>"
 | GET | `/api/posts/<id>` | 게시글 본문과 댓글 |
 | POST | `/api/posts` | `title`, `body`, 선택 `author`, `tags` 배열. 성공 201 |
 | POST | `/api/posts/<id>/comments` | `body`, 선택 `author`. 성공 201 |
-| POST | `/api/rag/ask` | `question`. `answer`, `sources`, `insufficient` |
+| POST | `/api/rag/ask` | `question`. `answer`, `sources`, `insufficient`, `cache_hit` |
 | POST | `/api/agent/run` | `request`, 선택 `intent`, `post_id`, `title`, `body`. 답변·근거·도구 목록·실행 ID |
 
 쓰기 API는 JSON 객체를 받는다. 잘못된 입력은 400, 존재하지 않는 게시글은 404, 직접 RAG 호출에서 외부 AI 실패는 502를 돌려준다. Agent의 일부 도구가 실패하면 실행 응답에 이유가 포함된다.
@@ -66,6 +66,8 @@ $env:OPENAI_API_KEY = "<OpenAI API 키>"
 | --- | --- |
 | `posts` | `id`, `title`, `body`, `author`, JSON 배열 `tags`, UTC `created_at` |
 | `comments` | 댓글 ID, 게시글 FK, 작성자·본문·작성일 |
+| `rag_responses` | 질문과 설정의 해시, 검증된 답변과 출처 (최근 저장한 500건) |
+| `rag_revision` | 게시글·댓글 변경 횟수 |
 | `embeddings` | 모델 이름, 청크 내용 SHA-256, 정규화된 벡터 |
 | `execution_log` | 실행 ID, 출처(agent 또는 mcp), 작업·도구 이름, 상태, 오류 이유 또는 인자 이름, 시각 |
 | `metadata` | seed 삽입 완료 표시 |
@@ -77,6 +79,12 @@ $env:OPENAI_API_KEY = "<OpenAI API 키>"
 ### 게시판에서 실제로 동작하는 검색과 답변 생성
 
 [app.py](app.py)의 `/api/rag/ask`가 질문을 받아 [rag.py](rag.py)에서 근거를 찾는다. [board.py](board.py)는 SQLite 조회와 캐시 관리를, [ai.py](ai.py)는 벡터 생성과 모델 호출을 담당한다.
+
+**같은 질문을 다시 보내면** [응답 캐시](response_cache.py)에서 답변과 출처를 가져온다. 첫 요청은 `cache_hit: false`, 같은 질문을 다시 보내 저장된 답변을 사용하면 `cache_hit: true`다. 이때 문서 검색, 질문 임베딩, 답변 생성을 모두 건너뛴다. SQLite에 저장하므로 같은 DB로 재시작해도 사용할 수 있다.
+
+질문 문구, AI 모드, 모델, 검색 설정이 일치해야 한다. 게시글이나 댓글을 추가·수정·삭제하면 SQLite 트리거가 응답 캐시를 비운다. 생성 중 게시판이 바뀐 답변, 근거 부족 응답과 오류는 저장하지 않는다. 기존 문서 임베딩은 계속 재사용한다. 현재 모든 사용자가 같은 공개 게시판을 조회하므로 캐시를 공유한다.
+
+**저장된 답변이 없을 때의 처리 순서**
 
 1. 게시글의 제목과 태그를 공통 헤더로 두고 본문과 댓글을 참고 문서에 넣는다. 긴 본문이나 댓글은 최대 600자, 90자 겹침으로 분할한다.
 2. 검색할 때 DB의 현재 글과 댓글을 읽는다. 이전에 계산한 벡터는 모델·내용 해시로 재사용하고, 새로 생긴 청크만 벡터화한다.
