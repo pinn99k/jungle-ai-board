@@ -1,47 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="282" viewBox="0 0 1156 282" role="img" aria-labelledby="title desc">
-<title id="title">BM25의 일치 표현과 점수</title>
-<desc id="desc">게시글 | 제목·본문·댓글에서 가져온 표현 | 질문과 겹치는 말 | BM25 점수 | 순위 / 프로세스와 스레드 | 같은 프로세스의 스레드는… | 같은 | 11.433 | 3위 / DNS와 도메인 주소 | 도메인 주소를 찾는 과정
-…동시에 보이지 않을 수 있다. | 주소를, 동시에 | 13.833 | 1위 / Pintos 우선순위 역전 | 낮은 우선순위의 작업이… | 작업이 | 12.758 | 2위</desc>
-<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
-<rect x="0" y="0" width="264" height="62" fill="#14273F" stroke="#fff" stroke-width="1"/>
-<text x="132.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시글</text>
-<rect x="264" y="0" width="390" height="62" fill="#14273F" stroke="#fff" stroke-width="1"/>
-<text x="459.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">제목·본문·댓글에서 가져온 표현</text>
-<rect x="654" y="0" width="196" height="62" fill="#14273F" stroke="#fff" stroke-width="1"/>
-<text x="752.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">질문과 겹치는 말</text>
-<rect x="850" y="0" width="160" height="62" fill="#14273F" stroke="#fff" stroke-width="1"/>
-<text x="930.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">BM25 점수</text>
-<rect x="1010" y="0" width="146" height="62" fill="#14273F" stroke="#fff" stroke-width="1"/>
-<text x="1083.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">순위</text>
-<rect x="0" y="62" width="264" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1"/>
-<text x="132.0" y="103.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">프로세스와 스레드</text>
-<rect x="264" y="62" width="390" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1"/>
-<text x="459.0" y="103.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">같은 프로세스의 스레드는…</text>
-<rect x="654" y="62" width="196" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1"/>
-<text x="752.0" y="103.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">같은</text>
-<rect x="850" y="62" width="160" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1"/>
-<text x="930.0" y="103.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">11.433</text>
-<rect x="1010" y="62" width="146" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1"/>
-<text x="1083.0" y="103.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">3위</text>
-<rect x="0" y="130" width="264" height="84" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="132.0" y="179.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">DNS와 도메인 주소</text>
-<rect x="264" y="130" width="390" height="84" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="459.0" y="165.84" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">도메인 주소를 찾는 과정</text>
-<text x="459.0" y="193.12" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">…동시에 보이지 않을 수 있다.</text>
-<rect x="654" y="130" width="196" height="84" fill="#FCEBDD" stroke="#fff" stroke-width="1"/>
-<text x="752.0" y="179.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">주소를, 동시에</text>
-<rect x="850" y="130" width="160" height="84" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="930.0" y="179.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">13.833</text>
-<rect x="1010" y="130" width="146" height="84" fill="#A54C0D" stroke="#fff" stroke-width="1"/>
-<text x="1083.0" y="179.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
-<rect x="0" y="214" width="264" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1"/>
-<text x="132.0" y="255.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">Pintos 우선순위 역전</text>
-<rect x="264" y="214" width="390" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1"/>
-<text x="459.0" y="255.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">낮은 우선순위의 작업이…</text>
-<rect x="654" y="214" width="196" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1"/>
-<text x="752.0" y="255.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">작업이</text>
-<rect x="850" y="214" width="160" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1"/>
-<text x="930.0" y="255.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">12.758</text>
-<rect x="1010" y="214" width="146" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1"/>
-<text x="1083.0" y="255.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">2위</text>
-</g></svg>
+<svg width="1347" height="266" viewBox="0 0 1347 266" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">BM25의 일치 표현과 점수</title>
+  <desc id="desc">게시글 | 제목·본문·댓글에서 가져온 표현 | 질문과 겹치는 말 | BM25 점수 | 순위 / 프로세스와 스레드 | 같은 프로세스의 스레드는… | 같은 | 11.433 | 3위 / DNS와 도메인 주소 | 도메인 주소를 찾는 과정 …동시에 보이지 않을 수 있다. | 주소를, 동시에 | 13.833 | 1위 / Pintos 우선순위 역전 | 낮은 우선순위의 작업이… | 작업이 | 12.758 | 2위</desc>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+    <rect x="0" y="0" width="253" height="62" fill="#14273F" stroke="#fff" stroke-width="1" />
+    <text x="126.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시글</text>
+    <rect x="253" y="0" width="627" height="62" fill="#14273F" stroke="#fff" stroke-width="1" />
+    <text x="566.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">제목·본문·댓글에서 가져온 표현</text>
+    <rect x="880" y="0" width="212" height="62" fill="#14273F" stroke="#fff" stroke-width="1" />
+    <text x="986.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">질문과 겹치는 말</text>
+    <rect x="1092" y="0" width="149" height="62" fill="#14273F" stroke="#fff" stroke-width="1" />
+    <text x="1166.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">BM25 점수</text>
+    <rect x="1241" y="0" width="106" height="62" fill="#14273F" stroke="#fff" stroke-width="1" />
+    <text x="1294.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">순위</text>
+    <rect x="0" y="62" width="253" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1" />
+    <text x="126.5" y="103.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">프로세스와 스레드</text>
+    <rect x="253" y="62" width="627" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1" />
+    <text x="566.5" y="103.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">같은 프로세스의 스레드는…</text>
+    <rect x="880" y="62" width="212" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1" />
+    <text x="986.0" y="103.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">같은</text>
+    <rect x="1092" y="62" width="149" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1" />
+    <text x="1166.5" y="103.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">11.433</text>
+    <rect x="1241" y="62" width="106" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1" />
+    <text x="1294.0" y="103.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">3위</text>
+    <rect x="0" y="130" width="253" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1" />
+    <text x="126.5" y="171.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">DNS와 도메인 주소</text>
+    <rect x="253" y="130" width="627" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1" />
+    <text x="566.5" y="171.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">도메인 주소를 찾는 과정 …동시에 보이지 않을 수 있다.</text>
+    <rect x="880" y="130" width="212" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1" />
+    <text x="986.0" y="171.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">주소를, 동시에</text>
+    <rect x="1092" y="130" width="149" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1" />
+    <text x="1166.5" y="171.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">13.833</text>
+    <rect x="1241" y="130" width="106" height="68" fill="#A54C0D" stroke="#fff" stroke-width="1" />
+    <text x="1294.0" y="171.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
+    <rect x="0" y="198" width="253" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1" />
+    <text x="126.5" y="239.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">Pintos 우선순위 역전</text>
+    <rect x="253" y="198" width="627" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1" />
+    <text x="566.5" y="239.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">낮은 우선순위의 작업이…</text>
+    <rect x="880" y="198" width="212" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1" />
+    <text x="986.0" y="239.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">작업이</text>
+    <rect x="1092" y="198" width="149" height="68" fill="#EFF4F8" stroke="#fff" stroke-width="1" />
+    <text x="1166.5" y="239.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">12.758</text>
+    <rect x="1241" y="198" width="106" height="68" fill="#FCEBDD" stroke="#fff" stroke-width="1" />
+    <text x="1294.0" y="239.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#9C460D">2위</text>
+  </g>
+</svg>

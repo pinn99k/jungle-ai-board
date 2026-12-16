@@ -1,47 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="282" viewBox="0 0 1156 282" role="img" aria-labelledby="title desc">
-<title id="title">질문 유형별 정답 순위</title>
-<desc id="desc">유형 | 검색창에 입력한 질문 | Dense | BM25 | Hybrid / 의역형 | 한 프로그램에서 동시에 실행되는 두 작업이
-같은 주소를 함께 사용할 수 있나요? | 1위 | 3위 | 2위 / 키워드형 | 주소 공간 | 3위 | 1위 | 2위 / 복합형 | 서로 다른 두 작업은 스택과 데이터를 따로 쓰나요? | 3위 | 2위 | 1위</desc>
-<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
-<rect x="0" y="0" width="136" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
-<text x="68.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">유형</text>
-<rect x="136" y="0" width="591" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
-<text x="431.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">검색창에 입력한 질문</text>
-<rect x="727" y="0" width="143" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
-<text x="798.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">Dense</text>
-<rect x="870" y="0" width="143" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
-<text x="941.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">BM25</text>
-<rect x="1013" y="0" width="143" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
-<text x="1084.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">Hybrid</text>
-<rect x="0" y="62" width="136" height="84" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="68.0" y="111.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">의역형</text>
-<rect x="136" y="62" width="591" height="84" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="431.5" y="97.84" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">한 프로그램에서 동시에 실행되는 두 작업이</text>
-<text x="431.5" y="125.12" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">같은 주소를 함께 사용할 수 있나요?</text>
-<rect x="727" y="62" width="143" height="84" fill="#175DB0" stroke="#fff" stroke-width="1"/>
-<text x="798.5" y="111.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
-<rect x="870" y="62" width="143" height="84" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="941.5" y="111.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">3위</text>
-<rect x="1013" y="62" width="143" height="84" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="1084.5" y="111.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">2위</text>
-<rect x="0" y="146" width="136" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="68.0" y="187.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">키워드형</text>
-<rect x="136" y="146" width="591" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="431.5" y="187.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">주소 공간</text>
-<rect x="727" y="146" width="143" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="798.5" y="187.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">3위</text>
-<rect x="870" y="146" width="143" height="68" fill="#AA460B" stroke="#fff" stroke-width="1"/>
-<text x="941.5" y="187.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
-<rect x="1013" y="146" width="143" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="1084.5" y="187.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">2위</text>
-<rect x="0" y="214" width="136" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="68.0" y="255.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">복합형</text>
-<rect x="136" y="214" width="591" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="431.5" y="255.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">서로 다른 두 작업은 스택과 데이터를 따로 쓰나요?</text>
-<rect x="727" y="214" width="143" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="798.5" y="255.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">3위</text>
-<rect x="870" y="214" width="143" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="941.5" y="255.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">2위</text>
-<rect x="1013" y="214" width="143" height="68" fill="#036C61" stroke="#fff" stroke-width="1"/>
-<text x="1084.5" y="255.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
-</g></svg>
+<svg width="1421" height="266" viewBox="0 0 1421 266" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">질문 유형별 정답 순위</title>
+  <desc id="desc">유형 | 검색창에 입력한 질문 | Dense | BM25 | Hybrid / 의역형 | 한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를 함께 사용할 수 있나요? | 1위 | 3위 | 2위 / 키워드형 | 주소 공간 | 3위 | 1위 | 2위 / 복합형 | 서로 다른 두 작업은 스택과 데이터를 따로 쓰나요? | 3위 | 2위 | 1위</desc>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+    <rect x="0" y="0" width="144" height="62" fill="#10263F" stroke="#fff" stroke-width="1" />
+    <text x="72.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">유형</text>
+    <rect x="144" y="0" width="905" height="62" fill="#10263F" stroke="#fff" stroke-width="1" />
+    <text x="596.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">검색창에 입력한 질문</text>
+    <rect x="1049" y="0" width="123" height="62" fill="#10263F" stroke="#fff" stroke-width="1" />
+    <text x="1110.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">Dense</text>
+    <rect x="1172" y="0" width="126" height="62" fill="#10263F" stroke="#fff" stroke-width="1" />
+    <text x="1235.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">BM25</text>
+    <rect x="1298" y="0" width="123" height="62" fill="#10263F" stroke="#fff" stroke-width="1" />
+    <text x="1359.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">Hybrid</text>
+    <rect x="0" y="62" width="144" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1" />
+    <text x="72.0" y="103.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">의역형</text>
+    <rect x="144" y="62" width="905" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1" />
+    <text x="596.5" y="103.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를 함께 사용할 수 있나요?</text>
+    <rect x="1049" y="62" width="123" height="68" fill="#175DB0" stroke="#fff" stroke-width="1" />
+    <text x="1110.5" y="103.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
+    <rect x="1172" y="62" width="126" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1" />
+    <text x="1235.0" y="103.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">3위</text>
+    <rect x="1298" y="62" width="123" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1" />
+    <text x="1359.5" y="103.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">2위</text>
+    <rect x="0" y="130" width="144" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1" />
+    <text x="72.0" y="171.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">키워드형</text>
+    <rect x="144" y="130" width="905" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1" />
+    <text x="596.5" y="171.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">주소 공간</text>
+    <rect x="1049" y="130" width="123" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1" />
+    <text x="1110.5" y="171.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">3위</text>
+    <rect x="1172" y="130" width="126" height="68" fill="#AA460B" stroke="#fff" stroke-width="1" />
+    <text x="1235.0" y="171.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
+    <rect x="1298" y="130" width="123" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1" />
+    <text x="1359.5" y="171.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">2위</text>
+    <rect x="0" y="198" width="144" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1" />
+    <text x="72.0" y="239.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#10263F">복합형</text>
+    <rect x="144" y="198" width="905" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1" />
+    <text x="596.5" y="239.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">서로 다른 두 작업은 스택과 데이터를 따로 쓰나요?</text>
+    <rect x="1049" y="198" width="123" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1" />
+    <text x="1110.5" y="239.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">3위</text>
+    <rect x="1172" y="198" width="126" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1" />
+    <text x="1235.0" y="239.48" font-size="22.0" font-weight="400" text-anchor="middle" fill="#10263F">2위</text>
+    <rect x="1298" y="198" width="123" height="68" fill="#036C61" stroke="#fff" stroke-width="1" />
+    <text x="1359.5" y="239.48" font-size="22.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
+  </g>
+</svg>
