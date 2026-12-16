@@ -96,10 +96,25 @@ def health():
     return jsonify(ok=True)
 
 
+SEARCH_ARGS = ("keyword", "tag", "since", "until", "limit")
+
+
+def query_int(name, default):
+    """쿼리 문자열의 숫자 값을 int로 바꾼다. 숫자가 아니면 그대로 넘겨 validate가 400 이유를 만들게 한다."""
+    value = request.args.get(name)
+    if value is None:
+        return default
+    return int(value) if value.isdigit() else value
+
+
 @app.get("/api/posts")
 def list_posts():
-    """글 목록을 최신순 배열로 돌려준다 (Q8)."""
-    return jsonify(db.list_posts(get_db()))
+    """글 목록을 최신순 배열로 돌려준다 (Q8). 검색 조건(keyword · tag · since · until · limit)이 있으면 그 조건으로 찾는다 (Q22)."""
+    args = request.args
+    if not any(name in args for name in SEARCH_ARGS):
+        return jsonify(db.list_posts(get_db()))
+    return jsonify(db.search_posts(get_db(), args.get("keyword"), args.get("tag"),
+                                   args.get("since"), args.get("until"), query_int("limit", 20)))
 
 
 @app.get("/api/posts/<int:post_id>")
@@ -107,7 +122,7 @@ def get_post(post_id):
     """글 하나를 본문 · 태그 · 댓글과 함께 돌려준다. 없으면 404."""
     post = db.get_post(get_db(), post_id)
     if post is None:
-        return jsonify(error="글이 없습니다"), 404
+        return jsonify(error=f"{post_id}번 글이 없습니다"), 404
     return jsonify(post)
 
 
@@ -130,6 +145,19 @@ def create_comment(post_id):
     if comment is None:
         return jsonify(error="글이 없습니다"), 404
     return jsonify(comment), 201
+
+
+@app.post("/api/tags/suggest")
+def suggest_tags():
+    """제목 · 본문에 이름이 나오는 기존 태그를 많이 쓰인 순으로 추천한다. 새 태그는 지어내지 않는다 (Q22)."""
+    data = json_body()
+    return jsonify(db.suggest_tags(get_db(), data.get("title"), data.get("body"), data.get("limit", 5)))
+
+
+@app.get("/api/search/similar")
+def search_similar():
+    """질문과 뜻이 비슷한 글을 의미 검색으로 찾는다. 글마다 관련도 · 가장 비슷한 조각 (Q22)."""
+    return jsonify(rag.search_checked(get_db(), request.args.get("question"), query_int("limit", 5)))
 
 
 @app.post("/api/rag/ask")

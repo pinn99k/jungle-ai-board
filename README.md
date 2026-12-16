@@ -45,14 +45,16 @@
    │ fetch
 Flask app.py ──── db.py ──── SQLite (글 · 댓글 · 태그 · 조각 벡터 · 색인 메모)
    │  ├─ /api/rag/ask ─→ rag.py: 질문 임베딩 → 벡터 검색 → 기준 점수 → Gemini가 답
-   │  └─ /api/agent/run → agent.py: 유형 분류 → [Gemini가 tool 선택 ⇄ MCP로 실행] → 정리
-   │                         │ HTTP
-   └──────────────── MCP 서버 (별도 컨테이너 :8001) ── db.py · rag.search
-                              ↑ 외부 AI 앱(Claude 등)도 같은 주소로 붙는다
+   │  ├─ /api/agent/run → agent.py: 유형 분류 → [Gemini가 tool 선택 ⇄ MCP로 실행] → 정리
+   │  │                     │ HTTP
+   │  │                     ▼
+   │  │                  MCP 서버 (별도 컨테이너 :8001, DB · 키 없음) ←── 외부 AI 앱(Claude 등)
+   │  │                     │ HTTP (공개 API만)
+   │  └─ /api/posts?조건 · /api/posts/<id> · /api/tags/suggest · /api/search/similar ◀┘
 ```
 
 - **RAG는 "찾아서 붙여서 생성"하는 방식이다.** 우리 서버가 글을 찾아 원문을 프롬프트에 붙이고, 답 쓰기만 LLM에 맡긴다. LLM은 벡터나 점수가 아니라 글자를 받는다.
-- **MCP는 기능을 AI에게 내놓는 표준 입구다.** 우리 Agent도, 외부 AI 앱도 같은 MCP 서버를 쓴다. RAG 검색도 MCP tool(`search_similar`)로 열었다.
+- **MCP는 기능을 AI에게 내놓는 표준 입구다.** 우리 Agent도, 외부 AI 앱도 같은 MCP 서버를 쓴다. RAG 검색도 MCP tool(`search_similar`)로 열었다. MCP 서버는 DB를 직접 열지 않고 Flask 공개 API만 부르는 얇은 층이다. 검증과 권한이 Flask 한 곳에 모이고, MCP가 뚫려도 공개 API로 할 수 있는 일까지만이다.
 - **Agent는 다음에 무엇을 할지 LLM이 고르는 방식이다.** RAG(`/api/rag/ask`)는 순서가 코드로 고정이고, Agent는 tool 선택을 LLM이 한다. 명세에 주소가 둘인 이유다.
 
 ## 3. RAG 구현 방식
@@ -84,6 +86,8 @@ Flask app.py ──── db.py ──── SQLite (글 · 댓글 · 태그 · 
 - `python mcp_server.py --http`: compose의 `mcp` 서비스(`http://localhost:8001/mcp`, Streamable HTTP). 우리 Agent와 외부 AI 앱이 붙는다.
 - `python mcp_server.py`: stdio. AI 앱이 자식 프로세스로 띄운다.
 
+두 경우 모두 데이터는 Flask API(`APP_URL`, 기본 `http://localhost:5000`)로만 가져온다. 그래서 Flask가 떠 있어야 한다.
+
 | tool | 입력 | 하는 일 |
 |---|---|---|
 | `search_posts` | keyword, tag, since, until(YYYY-MM-DD), limit 1~50 | 조건으로 글 찾기. 최신순, 본문 제외 |
@@ -91,8 +95,8 @@ Flask app.py ──── db.py ──── SQLite (글 · 댓글 · 태그 · 
 | `suggest_tags` | title, body, limit 1~10 | 게시판에 이미 있는 태그 중 글에 이름이 나오는 것을 많이 쓰인 순으로. 새 태그를 지어내지 않음 |
 | `search_similar` | question, limit 1~10 | 의미 검색(RAG). 글 번호 · 제목 · 관련도 · 가장 비슷한 부분 |
 
-- **오류:** 예상한 실패(검증 위반, 없는 글)는 `ToolError`로 이유를 LLM에게 보인다("999번 글이 없습니다"). 예상 못 한 예외는 LLM에 tool 이름만 보이고 자세한 내용은 로그에만 남긴다.
-- **로그:** 호출마다 `mcp_calls.jsonl`에 한 줄. stdio 모드에서 stdout은 프로토콜 전용이라 아무것도 쓰지 않는다.
+- **오류:** Flask가 거절한 이유(검증 위반, 없는 글)와 Flask 연결 실패는 `ToolError`로 LLM에게 보인다("999번 글이 없습니다", "게시판 서버(Flask)에 연결할 수 없습니다"). 예상 못 한 예외는 LLM에 tool 이름만 보이고 자세한 내용은 로그에만 남긴다.
+- **로그:** 호출마다 `mcp_calls.jsonl`(mcp 컨테이너 `/logs`)에 한 줄. stdio 모드에서 stdout은 프로토콜 전용이라 아무것도 쓰지 않는다.
 - **노출 범위:** 인증이 없어서 `127.0.0.1`에만 열고 Host 헤더를 검사한다. 가짜 Host는 421.
 - **시험:** `mcp_check.py`가 서버를 띄워 tool 목록과 정상 · 오류 호출 12개를 확인한다.
 
@@ -178,6 +182,7 @@ Flask app.py ──── db.py ──── SQLite (글 · 댓글 · 태그 · 
 | 본문이 거의 없는 공지 글이 엉뚱한 질문에 0.59~0.63으로 끼어든다 | 짧은 글 색인 제외 또는 키워드와 섞는 하이브리드 검색 |
 | `suggest_tags`는 글에 이름이 나오는 기존 태그만 고른다 | 의미 검색으로 비슷한 글의 태그를 후보로 |
 | Agent 잠금 · 스레드 풀은 프로세스 하나 기준 | 여러 프로세스면 DB나 큐로 조정 |
+| Agent(Flask) → MCP → 다시 Flask로 도는 고리가 있다. Flask가 요청을 하나씩만 받으면 서로 기다리다 멈춘다 | 배포 서버는 워커 2개 이상. 또는 우리 Agent만 MCP를 건너뛰고 함수를 직접 부르기 |
 | 삭제 기능이 없다(필수 아님) | 만들 때 RAG 벡터도 같이 지우고, 누가 지울 수 있는지(로그인)부터 |
 | Agent가 MCP를 거치는 건 과제 요구다 | 우리 Agent만 쓰는 규모면 직접 함수 호출이 더 단순 |
 
@@ -203,6 +208,7 @@ docker compose exec app python seed.py
 | `GEMINI_API_KEY` | `.env` | 임베딩 · 답 생성 · Agent |
 | `DB_PATH` | compose | SQLite 파일 위치 `/data/board.db` (볼륨) |
 | `MCP_URL` | compose(app) | Agent가 붙는 MCP 서버 `http://mcp:8001/mcp` |
+| `APP_URL` | compose(mcp) | MCP 서버가 부르는 Flask API `http://app:5000` |
 
 시험 스크립트: `mcp_check.py`(MCP), `rag_check.py`(키워드 대 벡터), `agent_check.py`(주입 · 폭주), `demo_check.py`(이 README의 결과).
 외부 AI 앱 연결: Streamable HTTP 주소 `http://localhost:8001/mcp`.
@@ -222,10 +228,12 @@ docker compose exec app python seed.py
 
 | 방식 | 주소 | 역할 |
 |---|---|---|
-| GET | `/api/posts` | 글 목록 |
+| GET | `/api/posts` | 글 목록. `?keyword&tag&since&until&limit`를 주면 조건 검색 |
 | GET | `/api/posts/<id>` | 글 상세 (태그 · 댓글 포함) |
 | POST | `/api/posts` | 글 작성 `{title, body, author, tags}` |
 | POST | `/api/posts/<id>/comments` | 댓글 작성 `{author, body}` |
+| POST | `/api/tags/suggest` | `{title, body, limit?}` → 기존 태그 중 추천 `[{name, uses}]` |
+| GET | `/api/search/similar` | `?question&limit` → 의미 검색 `[{id, title, score, chunk}]` |
 | POST | `/api/rag/ask` | `{question}` → `{answer, sources[{id, title, score}]}` |
 | POST | `/api/agent/run` | `{request, type?, post_id?}` → `{type, result, tools_used, steps, stopped, ms}` |
 | GET | `/api/health` | 살아 있는지 |

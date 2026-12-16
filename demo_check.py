@@ -1,8 +1,10 @@
 """README용 결과를 깨끗한 데이터로 다시 만든다: 통합 시나리오 1개 + 테스트 질문 5개.
 
-개발 DB(board.db)는 건드리지 않는다. DB_PATH로 받은 새 파일에 시드를 넣고, 그 파일을 보는 MCP 서버에 붙는다.
+개발 DB(board.db)는 건드리지 않는다. DB_PATH로 받은 새 파일에 시드를 넣고, 그 파일을 보는 Flask와 MCP 서버를 따로 띄워 붙는다.
+MCP 서버는 Flask API로만 데이터에 닿으므로(Q22) demo.db를 보는 Flask가 하나 더 필요하다.
 실행 (app 컨테이너 안):
-  DB_PATH=/data/demo.db python mcp_server.py --http &       # 이 컨테이너의 localhost:8001
+  DB_PATH=/data/demo.db flask --app app run --port 5001 &                        # demo.db를 보는 Flask
+  APP_URL=http://localhost:5001 MCP_LOG=/tmp/demo_mcp.jsonl python mcp_server.py --http &   # 그 Flask를 부르는 MCP
   DB_PATH=/data/demo.db MCP_URL=http://localhost:8001/mcp python demo_check.py
 """
 import json

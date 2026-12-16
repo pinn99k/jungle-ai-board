@@ -13,8 +13,9 @@ from mcp import Client, StdioServerParameters
 SERVER = StdioServerParameters(
     command=sys.executable,
     args=["mcp_server.py"],
-    # 자식 프로세스는 환경 변수를 다 물려받지 않는다. 같은 DB를 보게 경로를 넘긴다
-    env={"DB_PATH": os.environ.get("DB_PATH", "board.db")},
+    # 자식 프로세스는 환경 변수를 다 물려받지 않는다. MCP 서버가 부를 Flask 주소를 넘긴다 (Q22: 데이터는 Flask API로만)
+    env={"APP_URL": os.environ.get("APP_URL", "http://localhost:5000"),
+         "MCP_LOG": os.environ.get("MCP_LOG", "/tmp/mcp_check_calls.jsonl")},
 )
 
 CALLS = [

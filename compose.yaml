@@ -14,22 +14,21 @@ services:
     env_file:
       - path: .env        # API 키는 나중에 여기에 (없어도 실행됨)
         required: false
-    depends_on:
-      - mcp
 
   mcp:                    # MCP 서버를 HTTP로 따로 띄운다 (Q20). 우리 Agent와 외부 AI 앱이 같은 주소로 붙는다
     build: .
     command: ["python", "mcp_server.py", "--http"]
     ports:
       - "127.0.0.1:8001:8001"   # 내 PC의 다른 AI 앱(Claude 등)만. 인증이 없어서 밖에 열지 않는다
-    volumes:
-      - .:/app
-      - data:/data        # Flask와 같은 DB 볼륨
+    volumes:                # 저장소 전체(.env 포함)와 DB 볼륨은 붙이지 않는다 (Q22): 이 서버는 Flask API로만 데이터에 닿는다
+      - ./mcp_server.py:/app/mcp_server.py:ro   # 코드를 고치면 재시작만 (docker compose restart mcp)
+      - mcp_logs:/logs
     environment:
-      DB_PATH: /data/board.db
-    env_file:
-      - path: .env        # search_similar가 질문을 임베딩할 때 Gemini 키가 필요
-        required: false
+      APP_URL: http://app:5000          # 데이터는 이 주소의 공개 API로만
+      MCP_LOG: /logs/mcp_calls.jsonl
+    depends_on:
+      - app
 
 volumes:
   data:
+  mcp_logs:
