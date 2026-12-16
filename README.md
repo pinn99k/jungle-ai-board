@@ -81,10 +81,10 @@ MongoDB에 저장된 구조를 따릅니다.
 |post_id|고유한 게시글 번호|`int`|
 |title|게시글 제목|`str`|
 |body|게시글 본문|`str`|
-|tags|태그 목록|`list`|
+|tags|태그 목록|`list[str]`|
 |created_at|작성 시각|`datetime` 객체|
 |user|작성한 사용자|`str`|
-|comments|댓글 목록|`list`|
+|comments|댓글 목록|`list[str]`|
 
 ### embeddings 컬렉션
 
@@ -96,7 +96,7 @@ MongoDB에 저장된 구조를 따릅니다.
 |model|임베딩한 모델|`'gemini-embedding-001'`|
 |text|청크된 문자열|`str`|
 
-청크된 문자열은 본문의 경우 `(제목)\r\n\r\n\(본문 일부)`, 댓글의 경우 `(제목)\r\n\r\n(댓글)` 형식으로 되어 있습니다.
+청크된 문자열은 본문의 경우 `(제목)\r\n\r\n(본문 일부)`, 댓글의 경우 `(제목)\r\n\r\n(댓글)` 형식으로 되어 있습니다.
 
 ## RAG 구현 방식
 
