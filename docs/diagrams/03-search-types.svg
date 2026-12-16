@@ -2,37 +2,37 @@
   <title id="title">검색 방식별 계산 기준</title>
   <desc id="desc">검색 방식 | 비유 | 무엇을 비교할까? | 계산 방법 / Dense | 의미 지도 | 질문과 글의 벡터 방향 | 코사인 유사도 / Sparse | 책 뒤의 찾아보기 | 겹치는 단어의 빈도와 희귀도 | BM25 / Hybrid | 두 명의 심사위원 | 두 검색에서 받은 순위 | RRF 순위 합산</desc>
   <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
-    <rect x="0" y="0" width="290" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="145.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">검색 방식</text>
-    <rect x="290" y="0" width="365" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="472.5" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">비유</text>
-    <rect x="655" y="0" width="570" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="940.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">무엇을 비교할까?</text>
-    <rect x="1225" y="0" width="375" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1412.5" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">계산 방법</text>
-    <rect x="0" y="80" width="290" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
-    <text x="145.0" y="127" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">Dense</text>
-    <rect x="290" y="80" width="365" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="472.5" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">의미 지도</text>
-    <rect x="655" y="80" width="570" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="940.0" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">질문과 글의 벡터 방향</text>
-    <rect x="1225" y="80" width="375" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1412.5" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#175DB0">코사인 유사도</text>
-    <rect x="0" y="160" width="290" height="80" fill="#AA460B" stroke="#FFFFFF" stroke-width="1" />
-    <text x="145.0" y="207" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">Sparse</text>
-    <rect x="290" y="160" width="365" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
-    <text x="472.5" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">책 뒤의 찾아보기</text>
-    <rect x="655" y="160" width="570" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
-    <text x="940.0" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">겹치는 단어의 빈도와 희귀도</text>
-    <rect x="1225" y="160" width="375" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1412.5" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#AA460B">BM25</text>
-    <rect x="0" y="240" width="290" height="80" fill="#036C61" stroke="#FFFFFF" stroke-width="1" />
-    <text x="145.0" y="287" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">Hybrid</text>
-    <rect x="290" y="240" width="365" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="472.5" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">두 명의 심사위원</text>
-    <rect x="655" y="240" width="570" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="940.0" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">두 검색에서 받은 순위</text>
-    <rect x="1225" y="240" width="375" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1412.5" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#036C61">RRF 순위 합산</text>
+    <rect x="0" y="0" width="287" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="143.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">검색 방식</text>
+    <rect x="287" y="0" width="389" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="481.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">비유</text>
+    <rect x="676" y="0" width="567" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="959.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">무엇을 비교할까?</text>
+    <rect x="1243" y="0" width="357" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1421.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">계산 방법</text>
+    <rect x="0" y="80" width="287" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
+    <text x="143.5" y="129" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">Dense</text>
+    <rect x="287" y="80" width="389" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="481.5" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">의미 지도</text>
+    <rect x="676" y="80" width="567" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="959.5" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">질문과 글의 벡터 방향</text>
+    <rect x="1243" y="80" width="357" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1421.5" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#175DB0">코사인 유사도</text>
+    <rect x="0" y="160" width="287" height="80" fill="#AA460B" stroke="#FFFFFF" stroke-width="1" />
+    <text x="143.5" y="209" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">Sparse</text>
+    <rect x="287" y="160" width="389" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="481.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">책 뒤의 찾아보기</text>
+    <rect x="676" y="160" width="567" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="959.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">겹치는 단어의 빈도와 희귀도</text>
+    <rect x="1243" y="160" width="357" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1421.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#AA460B">BM25</text>
+    <rect x="0" y="240" width="287" height="80" fill="#036C61" stroke="#FFFFFF" stroke-width="1" />
+    <text x="143.5" y="289" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">Hybrid</text>
+    <rect x="287" y="240" width="389" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="481.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">두 명의 심사위원</text>
+    <rect x="676" y="240" width="567" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="959.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">두 검색에서 받은 순위</text>
+    <rect x="1243" y="240" width="357" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1421.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#036C61">RRF 순위 합산</text>
   </g>
 </svg>

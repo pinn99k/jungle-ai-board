@@ -2,29 +2,29 @@
   <title id="title">검색 준비 과정</title>
   <desc id="desc">단계 | 하는 일 | 게시판 예시 / 1   Parsing | 검색할 내용을 꺼냅니다. | 제목, 본문, 태그, 댓글 / 2   Chunking | 긴 글을 겹쳐서 나눕니다. | 1~600자, 511~1,110자 / 3   Embedding | 글을 숫자 벡터로 바꿉니다. | [0.49, 0.39, 0.38, 0.09, …]</desc>
   <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
-    <rect x="0" y="0" width="350" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="175.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">단계</text>
-    <rect x="350" y="0" width="580" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="640.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">하는 일</text>
-    <rect x="930" y="0" width="670" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1265.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시판 예시</text>
-    <rect x="0" y="80" width="350" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
-    <text x="175.0" y="127" font-size="21" font-weight="700" text-anchor="middle" fill="#175DB0">1   Parsing</text>
-    <rect x="350" y="80" width="580" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="640.0" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">검색할 내용을 꺼냅니다.</text>
-    <rect x="930" y="80" width="670" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1265.0" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">제목, 본문, 태그, 댓글</text>
-    <rect x="0" y="160" width="350" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
-    <text x="175.0" y="207" font-size="21" font-weight="700" text-anchor="middle" fill="#175DB0">2   Chunking</text>
-    <rect x="350" y="160" width="580" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
-    <text x="640.0" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">긴 글을 겹쳐서 나눕니다.</text>
-    <rect x="930" y="160" width="670" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1265.0" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">1~600자, 511~1,110자</text>
-    <rect x="0" y="240" width="350" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
-    <text x="175.0" y="287" font-size="21" font-weight="700" text-anchor="middle" fill="#175DB0">3   Embedding</text>
-    <rect x="350" y="240" width="580" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="640.0" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">글을 숫자 벡터로 바꿉니다.</text>
-    <rect x="930" y="240" width="670" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1265.0" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">[0.49, 0.39, 0.38, 0.09, …]</text>
+    <rect x="0" y="0" width="412" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="206.0" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">단계</text>
+    <rect x="412" y="0" width="600" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="712.0" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">하는 일</text>
+    <rect x="1012" y="0" width="588" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1306.0" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시판 예시</text>
+    <rect x="0" y="80" width="412" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
+    <text x="206.0" y="129" font-size="26" font-weight="700" text-anchor="middle" fill="#175DB0">1   Parsing</text>
+    <rect x="412" y="80" width="600" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="712.0" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">검색할 내용을 꺼냅니다.</text>
+    <rect x="1012" y="80" width="588" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1306.0" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">제목, 본문, 태그, 댓글</text>
+    <rect x="0" y="160" width="412" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
+    <text x="206.0" y="209" font-size="26" font-weight="700" text-anchor="middle" fill="#175DB0">2   Chunking</text>
+    <rect x="412" y="160" width="600" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="712.0" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">긴 글을 겹쳐서 나눕니다.</text>
+    <rect x="1012" y="160" width="588" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1306.0" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">1~600자, 511~1,110자</text>
+    <rect x="0" y="240" width="412" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
+    <text x="206.0" y="289" font-size="26" font-weight="700" text-anchor="middle" fill="#175DB0">3   Embedding</text>
+    <rect x="412" y="240" width="600" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="712.0" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">글을 숫자 벡터로 바꿉니다.</text>
+    <rect x="1012" y="240" width="588" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1306.0" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">[0.49, 0.39, 0.38, 0.09, …]</text>
   </g>
 </svg>

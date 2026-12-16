@@ -2,61 +2,61 @@
   <title id="title">Dense 벡터와 코사인 유사도</title>
   <desc id="desc">게시글 | 차원 1 | 차원 2 | 차원 3 | 차원 4 | 코사인 유사도 | 순위 / 프로세스와 스레드 | 0.49 | 0.39 | 0.38 | 0.09 | 0.660 | 1위 / DNS와 도메인 주소 | 0.32 | 0.48 | 0.24 | 0.04 | 0.653 | 2위 / Pintos 우선순위 역전 | 0.25 | −0.20 | 0.19 | 0.36 | 0.485 | 3위</desc>
   <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
-    <rect x="0" y="0" width="330" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="165.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시글</text>
-    <rect x="330" y="0" width="207" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="433.5" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">차원 1</text>
-    <rect x="537" y="0" width="207" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="640.5" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">차원 2</text>
-    <rect x="744" y="0" width="207" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="847.5" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">차원 3</text>
-    <rect x="951" y="0" width="207" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1054.5" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">차원 4</text>
-    <rect x="1158" y="0" width="262" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1289.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">코사인 유사도</text>
-    <rect x="1420" y="0" width="180" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1510.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">순위</text>
-    <rect x="0" y="80" width="330" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="165.0" y="127" font-size="21" font-weight="700" text-anchor="middle" fill="#10263F">프로세스와 스레드</text>
-    <rect x="330" y="80" width="207" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
-    <text x="433.5" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.49</text>
-    <rect x="537" y="80" width="207" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
-    <text x="640.5" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.39</text>
-    <rect x="744" y="80" width="207" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
-    <text x="847.5" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.38</text>
-    <rect x="951" y="80" width="207" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1054.5" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.09</text>
-    <rect x="1158" y="80" width="262" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1289.0" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.660</text>
-    <rect x="1420" y="80" width="180" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1510.0" y="127" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
-    <rect x="0" y="160" width="330" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
-    <text x="165.0" y="207" font-size="21" font-weight="700" text-anchor="middle" fill="#10263F">DNS와 도메인 주소</text>
-    <rect x="330" y="160" width="207" height="80" fill="#AED4FA" stroke="#FFFFFF" stroke-width="1" />
-    <text x="433.5" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.32</text>
-    <rect x="537" y="160" width="207" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
-    <text x="640.5" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.48</text>
-    <rect x="744" y="160" width="207" height="80" fill="#AED4FA" stroke="#FFFFFF" stroke-width="1" />
-    <text x="847.5" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.24</text>
-    <rect x="951" y="160" width="207" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1054.5" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.04</text>
-    <rect x="1158" y="160" width="262" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1289.0" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.653</text>
-    <rect x="1420" y="160" width="180" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1510.0" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#175DB0">2위</text>
-    <rect x="0" y="240" width="330" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="165.0" y="287" font-size="21" font-weight="700" text-anchor="middle" fill="#10263F">Pintos 우선순위 역전</text>
-    <rect x="330" y="240" width="207" height="80" fill="#AED4FA" stroke="#FFFFFF" stroke-width="1" />
-    <text x="433.5" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.25</text>
-    <rect x="537" y="240" width="207" height="80" fill="#FDEBDD" stroke="#FFFFFF" stroke-width="1" />
-    <text x="640.5" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#AA460B">−0.20</text>
-    <rect x="744" y="240" width="207" height="80" fill="#AED4FA" stroke="#FFFFFF" stroke-width="1" />
-    <text x="847.5" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.19</text>
-    <rect x="951" y="240" width="207" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1054.5" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.36</text>
-    <rect x="1158" y="240" width="262" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1289.0" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">0.485</text>
-    <rect x="1420" y="240" width="180" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1510.0" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#175DB0">3위</text>
+    <rect x="0" y="0" width="386" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="193.0" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시글</text>
+    <rect x="386" y="0" width="191" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="481.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">차원 1</text>
+    <rect x="577" y="0" width="191" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="672.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">차원 2</text>
+    <rect x="768" y="0" width="191" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="863.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">차원 3</text>
+    <rect x="959" y="0" width="191" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1054.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">차원 4</text>
+    <rect x="1150" y="0" width="289" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1294.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">코사인 유사도</text>
+    <rect x="1439" y="0" width="161" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1519.5" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">순위</text>
+    <rect x="0" y="80" width="386" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="193.0" y="129" font-size="26" font-weight="700" text-anchor="middle" fill="#10263F">프로세스와 스레드</text>
+    <rect x="386" y="80" width="191" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
+    <text x="481.5" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.49</text>
+    <rect x="577" y="80" width="191" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
+    <text x="672.5" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.39</text>
+    <rect x="768" y="80" width="191" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
+    <text x="863.5" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.38</text>
+    <rect x="959" y="80" width="191" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1054.5" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.09</text>
+    <rect x="1150" y="80" width="289" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1294.5" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.660</text>
+    <rect x="1439" y="80" width="161" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1519.5" y="129" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
+    <rect x="0" y="160" width="386" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="193.0" y="209" font-size="26" font-weight="700" text-anchor="middle" fill="#10263F">DNS와 도메인 주소</text>
+    <rect x="386" y="160" width="191" height="80" fill="#AED4FA" stroke="#FFFFFF" stroke-width="1" />
+    <text x="481.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.32</text>
+    <rect x="577" y="160" width="191" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
+    <text x="672.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.48</text>
+    <rect x="768" y="160" width="191" height="80" fill="#AED4FA" stroke="#FFFFFF" stroke-width="1" />
+    <text x="863.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.24</text>
+    <rect x="959" y="160" width="191" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1054.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.04</text>
+    <rect x="1150" y="160" width="289" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1294.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.653</text>
+    <rect x="1439" y="160" width="161" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1519.5" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#175DB0">2위</text>
+    <rect x="0" y="240" width="386" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="193.0" y="289" font-size="26" font-weight="700" text-anchor="middle" fill="#10263F">Pintos 우선순위 역전</text>
+    <rect x="386" y="240" width="191" height="80" fill="#AED4FA" stroke="#FFFFFF" stroke-width="1" />
+    <text x="481.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.25</text>
+    <rect x="577" y="240" width="191" height="80" fill="#FDEBDD" stroke="#FFFFFF" stroke-width="1" />
+    <text x="672.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#AA460B">−0.20</text>
+    <rect x="768" y="240" width="191" height="80" fill="#AED4FA" stroke="#FFFFFF" stroke-width="1" />
+    <text x="863.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.19</text>
+    <rect x="959" y="240" width="191" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1054.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#FFFFFF">0.36</text>
+    <rect x="1150" y="240" width="289" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1294.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">0.485</text>
+    <rect x="1439" y="240" width="161" height="80" fill="#E2EFFE" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1519.5" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#175DB0">3위</text>
   </g>
 </svg>

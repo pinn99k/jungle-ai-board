@@ -2,21 +2,21 @@
   <title id="title">세 게시글과 질문</title>
   <desc id="desc">게시글 제목 | 본문에서 가져온 문장 / 프로세스와 스레드의 차이와 문맥 교환 | 같은 프로세스의 스레드는 코드·데이터·힙을 공유하고 각자 레지스터 상태와 스택을 가진다. / DNS가 도메인 주소를 찾는 과정 | 브라우저가 도메인에 접속하려면 IP 주소를 확인해야 한다. / Pintos 우선순위 역전과 락 기부 | 낮은 우선순위의 작업이 락을 가진 사이 높은 우선순위의 작업이 락을 기다리면 우선순위 역전이 발생할 수 있다.</desc>
   <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
-    <rect x="0" y="0" width="440" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="220.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시글 제목</text>
-    <rect x="440" y="0" width="1160" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1020.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">본문에서 가져온 문장</text>
-    <rect x="0" y="80" width="440" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="220.0" y="127" font-size="21" font-weight="700" text-anchor="middle" fill="#10263F">프로세스와 스레드의 차이와 문맥 교환</text>
-    <rect x="440" y="80" width="1160" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1020.0" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">같은 프로세스의 스레드는 코드·데이터·힙을 공유하고 각자 레지스터 상태와 스택을 가진다.</text>
-    <rect x="0" y="160" width="440" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
-    <text x="220.0" y="207" font-size="21" font-weight="700" text-anchor="middle" fill="#10263F">DNS가 도메인 주소를 찾는 과정</text>
-    <rect x="440" y="160" width="1160" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1020.0" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">브라우저가 도메인에 접속하려면 IP 주소를 확인해야 한다.</text>
-    <rect x="0" y="240" width="440" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="220.0" y="287" font-size="21" font-weight="700" text-anchor="middle" fill="#10263F">Pintos 우선순위 역전과 락 기부</text>
-    <rect x="440" y="240" width="1160" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
-    <text x="1020.0" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">낮은 우선순위의 작업이 락을 가진 사이 높은 우선순위의 작업이 락을 기다리면 우선순위 역전이 발생할 수 있다.</text>
+    <rect x="0" y="0" width="428" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="214.0" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시글 제목</text>
+    <rect x="428" y="0" width="1172" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1014.0" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">본문에서 가져온 문장</text>
+    <rect x="0" y="80" width="428" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="214.0" y="129" font-size="26" font-weight="700" text-anchor="middle" fill="#10263F" textLength="400" lengthAdjust="spacingAndGlyphs">프로세스와 스레드의 차이와 문맥 교환</text>
+    <rect x="428" y="80" width="1172" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1014.0" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">같은 프로세스의 스레드는 코드·데이터·힙을 공유하고 각자 레지스터 상태와 스택을 가진다.</text>
+    <rect x="0" y="160" width="428" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="214.0" y="209" font-size="26" font-weight="700" text-anchor="middle" fill="#10263F">DNS가 도메인 주소를 찾는 과정</text>
+    <rect x="428" y="160" width="1172" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1014.0" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F">브라우저가 도메인에 접속하려면 IP 주소를 확인해야 한다.</text>
+    <rect x="0" y="240" width="428" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="214.0" y="289" font-size="26" font-weight="700" text-anchor="middle" fill="#10263F">Pintos 우선순위 역전과 락 기부</text>
+    <rect x="428" y="240" width="1172" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1014.0" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#10263F" textLength="1144" lengthAdjust="spacingAndGlyphs">낮은 우선순위의 작업이 락을 가진 사이 높은 우선순위의 작업이 락을 기다리면 우선순위 역전이 발생할 수 있다.</text>
   </g>
 </svg>
