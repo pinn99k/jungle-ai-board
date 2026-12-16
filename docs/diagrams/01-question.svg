@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="298" viewBox="0 0 1156 298" role="img" aria-labelledby="title desc">
+<title id="title">세 게시글과 질문</title>
+<desc id="desc">게시글 제목 | 본문에서 가져온 문장 / 프로세스와 스레드의 차이와 문맥 교환 | 같은 프로세스의 스레드는 코드·데이터·힙을 공유하고
+각자 레지스터 상태와 스택을 가진다. / DNS가 도메인 주소를 찾는 과정 | 브라우저가 도메인에 접속하려면 IP 주소를 확인해야 한다. / Pintos 우선순위 역전과 락 기부 | 낮은 우선순위의 작업이 락을 가진 사이 높은 우선순위의
+작업이 락을 기다리면 우선순위 역전이 발생할 수 있다.</desc>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<rect x="0" y="0" width="466" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
+<text x="233.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시글 제목</text>
+<rect x="466" y="0" width="690" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
+<text x="811.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">본문에서 가져온 문장</text>
+<rect x="0" y="62" width="466" height="84" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="233.0" y="111.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#10263F">프로세스와 스레드의 차이와 문맥 교환</text>
+<rect x="466" y="62" width="690" height="84" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="811.0" y="98.12" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">같은 프로세스의 스레드는 코드·데이터·힙을 공유하고</text>
+<text x="811.0" y="124.16" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">각자 레지스터 상태와 스택을 가진다.</text>
+<rect x="0" y="146" width="466" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
+<text x="233.0" y="187.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#10263F">DNS가 도메인 주소를 찾는 과정</text>
+<rect x="466" y="146" width="690" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
+<text x="811.0" y="187.14" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">브라우저가 도메인에 접속하려면 IP 주소를 확인해야 한다.</text>
+<rect x="0" y="214" width="466" height="84" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="233.0" y="263.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#10263F">Pintos 우선순위 역전과 락 기부</text>
+<rect x="466" y="214" width="690" height="84" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="811.0" y="250.12" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">낮은 우선순위의 작업이 락을 가진 사이 높은 우선순위의</text>
+<text x="811.0" y="276.16" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">작업이 락을 기다리면 우선순위 역전이 발생할 수 있다.</text>
+</g></svg>

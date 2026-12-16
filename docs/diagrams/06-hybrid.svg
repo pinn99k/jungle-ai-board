@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="266" viewBox="0 0 1156 266" role="img" aria-labelledby="title desc">
+<title id="title">RRF 합산 결과</title>
+<desc id="desc">게시글 | Dense 순위 | BM25 순위 | RRF 계산 | 합산 점수 | 최종 순위 / 프로세스와 스레드 | 1위 | 3위 | 1/11 + 1/13 | 0.1678 | 2위 / DNS와 도메인 주소 | 2위 | 1위 | 1/12 + 1/11 | 0.1742 | 1위 / Pintos 우선순위 역전 | 3위 | 2위 | 1/13 + 1/12 | 0.1603 | 3위</desc>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<rect x="0" y="0" width="270" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
+<text x="135.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시글</text>
+<rect x="270" y="0" width="155" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
+<text x="347.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">Dense 순위</text>
+<rect x="425" y="0" width="155" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
+<text x="502.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">BM25 순위</text>
+<rect x="580" y="0" width="240" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
+<text x="700.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">RRF 계산</text>
+<rect x="820" y="0" width="170" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
+<text x="905.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">합산 점수</text>
+<rect x="990" y="0" width="166" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
+<text x="1073.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">최종 순위</text>
+<rect x="0" y="62" width="270" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="135.0" y="103.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#10263F">프로세스와 스레드</text>
+<rect x="270" y="62" width="155" height="68" fill="#E2EFFE" stroke="#fff" stroke-width="1"/>
+<text x="347.5" y="103.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#175DB0">1위</text>
+<rect x="425" y="62" width="155" height="68" fill="#FDEBDD" stroke="#fff" stroke-width="1"/>
+<text x="502.5" y="103.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#AA460B">3위</text>
+<rect x="580" y="62" width="240" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="700.0" y="103.82" font-size="23.0" font-weight="400" text-anchor="middle" fill="#10263F">1/11 + 1/13</text>
+<rect x="820" y="62" width="170" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="905.0" y="103.82" font-size="23.0" font-weight="400" text-anchor="middle" fill="#10263F">0.1678</text>
+<rect x="990" y="62" width="166" height="68" fill="#DBF4EF" stroke="#fff" stroke-width="1"/>
+<text x="1073.0" y="103.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#036C61">2위</text>
+<rect x="0" y="130" width="270" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
+<text x="135.0" y="171.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#10263F">DNS와 도메인 주소</text>
+<rect x="270" y="130" width="155" height="68" fill="#E2EFFE" stroke="#fff" stroke-width="1"/>
+<text x="347.5" y="171.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#175DB0">2위</text>
+<rect x="425" y="130" width="155" height="68" fill="#FDEBDD" stroke="#fff" stroke-width="1"/>
+<text x="502.5" y="171.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#AA460B">1위</text>
+<rect x="580" y="130" width="240" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
+<text x="700.0" y="171.82" font-size="23.0" font-weight="400" text-anchor="middle" fill="#10263F">1/12 + 1/11</text>
+<rect x="820" y="130" width="170" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
+<text x="905.0" y="171.82" font-size="23.0" font-weight="400" text-anchor="middle" fill="#10263F">0.1742</text>
+<rect x="990" y="130" width="166" height="68" fill="#036C61" stroke="#fff" stroke-width="1"/>
+<text x="1073.0" y="171.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
+<rect x="0" y="198" width="270" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="135.0" y="239.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#10263F">Pintos 우선순위 역전</text>
+<rect x="270" y="198" width="155" height="68" fill="#E2EFFE" stroke="#fff" stroke-width="1"/>
+<text x="347.5" y="239.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#175DB0">3위</text>
+<rect x="425" y="198" width="155" height="68" fill="#FDEBDD" stroke="#fff" stroke-width="1"/>
+<text x="502.5" y="239.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#AA460B">2위</text>
+<rect x="580" y="198" width="240" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="700.0" y="239.82" font-size="23.0" font-weight="400" text-anchor="middle" fill="#10263F">1/13 + 1/12</text>
+<rect x="820" y="198" width="170" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
+<text x="905.0" y="239.82" font-size="23.0" font-weight="400" text-anchor="middle" fill="#10263F">0.1603</text>
+<rect x="990" y="198" width="166" height="68" fill="#DBF4EF" stroke="#fff" stroke-width="1"/>
+<text x="1073.0" y="239.82" font-size="23.0" font-weight="700" text-anchor="middle" fill="#036C61">3위</text>
+</g></svg>
