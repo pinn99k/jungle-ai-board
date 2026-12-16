@@ -1,29 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1156" height="266" viewBox="0 0 1156 266" role="img" aria-labelledby="title desc">
-<title id="title">검색 기법을 비교하며 배운 점</title>
-<desc id="desc">이번에 1위로 찾은 방식 | 사용자가 질문에 담은 단서 | 게시판에서 확인할 질문 유형 / Dense | 전문 용어 없이 상황을 설명했습니다. | 개념을 일상적인 말로 풀어 쓴 질문 / Sparse · BM25 | ‘주소 공간’이라는 용어를 입력했습니다. | 정확한 용어로 검색하는 짧은 질문 / Hybrid | ‘스택’과 ‘데이터’에 상황 설명을 더했습니다. | 전문 용어와 상황 설명을 섞은 질문</desc>
-<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
-<rect x="0" y="0" width="274" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
-<text x="137.0" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">이번에 1위로 찾은 방식</text>
-<rect x="274" y="0" width="457" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
-<text x="502.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">사용자가 질문에 담은 단서</text>
-<rect x="731" y="0" width="425" height="62" fill="#10263F" stroke="#fff" stroke-width="1"/>
-<text x="943.5" y="38.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시판에서 확인할 질문 유형</text>
-<rect x="0" y="62" width="274" height="68" fill="#175DB0" stroke="#fff" stroke-width="1"/>
-<text x="137.0" y="103.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">Dense</text>
-<rect x="274" y="62" width="457" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="502.5" y="103.14" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">전문 용어 없이 상황을 설명했습니다.</text>
-<rect x="731" y="62" width="425" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="943.5" y="103.14" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">개념을 일상적인 말로 풀어 쓴 질문</text>
-<rect x="0" y="130" width="274" height="68" fill="#AA460B" stroke="#fff" stroke-width="1"/>
-<text x="137.0" y="171.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">Sparse · BM25</text>
-<rect x="274" y="130" width="457" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="502.5" y="171.14" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">‘주소 공간’이라는 용어를 입력했습니다.</text>
-<rect x="731" y="130" width="425" height="68" fill="#F8FAFC" stroke="#fff" stroke-width="1"/>
-<text x="943.5" y="171.14" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">정확한 용어로 검색하는 짧은 질문</text>
-<rect x="0" y="198" width="274" height="68" fill="#036C61" stroke="#fff" stroke-width="1"/>
-<text x="137.0" y="239.14" font-size="21.0" font-weight="700" text-anchor="middle" fill="#FFFFFF">Hybrid</text>
-<rect x="274" y="198" width="457" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="502.5" y="238.95" font-size="20.43" font-weight="400" text-anchor="middle" fill="#10263F">‘스택’과 ‘데이터’에 상황 설명을 더했습니다.</text>
-<rect x="731" y="198" width="425" height="68" fill="#F0F4F8" stroke="#fff" stroke-width="1"/>
-<text x="943.5" y="239.14" font-size="21.0" font-weight="400" text-anchor="middle" fill="#10263F">전문 용어와 상황 설명을 섞은 질문</text>
-</g></svg>
+<svg width="1600" height="320" viewBox="0 0 1600 320" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">검색 기법을 비교하며 배운 점</title>
+  <desc id="desc">이번에 1위로 찾은 방식 | 사용자가 질문에 담은 단서 | 게시판에서 확인할 질문 유형 / Dense | 전문 용어 없이 상황을 설명했습니다. | 개념을 일상적인 말로 풀어 쓴 질문 / Sparse · BM25 | ‘주소 공간’이라는 용어를 입력했습니다. | 정확한 용어로 검색하는 짧은 질문 / Hybrid | ‘스택’과 ‘데이터’에 상황 설명을 더했습니다. | 전문 용어와 상황 설명을 섞은 질문</desc>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+    <rect x="0" y="0" width="350" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="175.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">이번에 1위로 찾은 방식</text>
+    <rect x="350" y="0" width="650" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="675.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">사용자가 질문에 담은 단서</text>
+    <rect x="1000" y="0" width="600" height="80" fill="#10263F" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1300.0" y="47" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">게시판에서 확인할 질문 유형</text>
+    <rect x="0" y="80" width="350" height="80" fill="#175DB0" stroke="#FFFFFF" stroke-width="1" />
+    <text x="175.0" y="127" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">Dense</text>
+    <rect x="350" y="80" width="650" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="675.0" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">전문 용어 없이 상황을 설명했습니다.</text>
+    <rect x="1000" y="80" width="600" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1300.0" y="127" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">개념을 일상적인 말로 풀어 쓴 질문</text>
+    <rect x="0" y="160" width="350" height="80" fill="#AA460B" stroke="#FFFFFF" stroke-width="1" />
+    <text x="175.0" y="207" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">Sparse · BM25</text>
+    <rect x="350" y="160" width="650" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="675.0" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">‘주소 공간’이라는 용어를 입력했습니다.</text>
+    <rect x="1000" y="160" width="600" height="80" fill="#F8FAFC" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1300.0" y="207" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">정확한 용어로 검색하는 짧은 질문</text>
+    <rect x="0" y="240" width="350" height="80" fill="#036C61" stroke="#FFFFFF" stroke-width="1" />
+    <text x="175.0" y="287" font-size="21" font-weight="700" text-anchor="middle" fill="#FFFFFF">Hybrid</text>
+    <rect x="350" y="240" width="650" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="675.0" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">‘스택’과 ‘데이터’에 상황 설명을 더했습니다.</text>
+    <rect x="1000" y="240" width="600" height="80" fill="#F0F4F8" stroke="#FFFFFF" stroke-width="1" />
+    <text x="1300.0" y="287" font-size="21" font-weight="400" text-anchor="middle" fill="#10263F">전문 용어와 상황 설명을 섞은 질문</text>
+  </g>
+</svg>
