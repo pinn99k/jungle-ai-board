@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>이 질문에 답하려면 세 글 중 어느 글을 읽어야 할까요?</title>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#155AA0" font-weight="700" text-anchor="start">게시판 검색 실험</text>
+<text x="1220" y="51" font-size="20" fill="#506076" font-weight="400" text-anchor="end">02 / 12</text>
+<text x="60" y="113.95" font-size="37" fill="#14263F" font-weight="700" text-anchor="start">이 질문에 답하려면 세 글 중 어느 글을 읽어야 할까요?</text>
+<text x="60" y="175.05" font-size="23" fill="#44566C" font-weight="400" text-anchor="start">“한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를 함께 사용할 수 있나요?”</text>
+<rect x="60" y="212" width="405" height="81" fill="#14263F" stroke="white"/>
+<text x="262.5" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">게시글 제목</text>
+<rect x="465" y="212" width="755" height="81" fill="#14263F" stroke="white"/>
+<text x="842.5" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">게시글 본문 요약</text>
+<rect x="60" y="293" width="405" height="81" fill="#E1EEFC" stroke="white"/>
+<text x="262.5" y="341.2" font-size="22" fill="#155AA0" font-weight="700" text-anchor="middle">프로세스와 스레드의 차이와 문맥 교환</text>
+<rect x="465" y="293" width="755" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="842.5" y="341.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">같은 프로세스의 스레드는 코드, 데이터, 힙을 공유합니다.</text>
+<rect x="60" y="374" width="405" height="81" fill="#E1EEFC" stroke="white"/>
+<text x="262.5" y="422.2" font-size="22" fill="#155AA0" font-weight="700" text-anchor="middle">DNS가 도메인 주소를 찾는 과정</text>
+<rect x="465" y="374" width="755" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="842.5" y="422.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">브라우저가 도메인에 접속하려면 IP 주소를 확인해야 합니다.</text>
+<rect x="60" y="455" width="405" height="81" fill="#E1EEFC" stroke="white"/>
+<text x="262.5" y="503.2" font-size="22" fill="#155AA0" font-weight="700" text-anchor="middle">Pintos 우선순위 역전과 락 기부</text>
+<rect x="465" y="455" width="755" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="842.5" y="503.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">우선순위가 높은 작업도 다른 작업이 쥔 락을 기다릴 수 있습니다.</text>
+<text x="60" y="588.75" font-size="25" fill="#155AA0" font-weight="700" text-anchor="start">질문에 ‘스레드’라는 단어가 없어도 메모리 공유를 설명한 글을 찾을 수 있을까요?</text>
+<text x="60" y="652.35" font-size="21" fill="#42566D" font-weight="400" text-anchor="start">게시글 32개와 직접 만든 질문 30개 중에서 질문 하나와 게시글 세 개를 골랐습니다.</text>
+</g>
+</svg>
