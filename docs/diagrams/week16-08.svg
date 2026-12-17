@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>질문의 표현에 따라 스레드 글을 먼저 찾는 방식이 달랐습니다</title>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#006D5A" font-weight="700" text-anchor="start">실험 1　/　질문 유형별 결과</text>
+<text x="1220" y="51" font-size="20" fill="#506076" font-weight="400" text-anchor="end">08 / 12</text>
+<text x="60" y="113.95" font-size="37" fill="#14263F" font-weight="700" text-anchor="start">질문의 표현에 따라 스레드 글을 먼저 찾는 방식이 달랐습니다</text>
+<text x="60" y="175.05" font-size="23" fill="#44566C" font-weight="400" text-anchor="start">이번에는 게시글 32개 전체에서 ‘프로세스와 스레드’ 글의 순위를 비교했습니다.</text>
+<rect x="60" y="212" width="146" height="81" fill="#14263F" stroke="white"/>
+<text x="133" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">유형</text>
+<rect x="206" y="212" width="645" height="81" fill="#14263F" stroke="white"/>
+<text x="528.5" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">입력한 질문</text>
+<rect x="851" y="212" width="118" height="81" fill="#14263F" stroke="white"/>
+<text x="910" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Dense</text>
+<rect x="969" y="212" width="122" height="81" fill="#14263F" stroke="white"/>
+<text x="1030" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">BM25</text>
+<rect x="1091" y="212" width="129" height="81" fill="#14263F" stroke="white"/>
+<text x="1155.5" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Hybrid</text>
+<rect x="60" y="293" width="146" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="133" y="341.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">의역형</text>
+<rect x="206" y="293" width="645" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="528.5" y="326.7" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">한 프로그램에서 동시에 실행되는 두 작업이</text>
+<text x="528.5" y="355.7" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">같은 주소를 함께 사용할 수 있나요?</text>
+<rect x="851" y="293" width="118" height="81" fill="#155AA0" stroke="white"/>
+<text x="910" y="341.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">1위</text>
+<rect x="969" y="293" width="122" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="1030" y="341.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">3위</text>
+<rect x="1091" y="293" width="129" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="1155.5" y="341.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">2위</text>
+<rect x="60" y="374" width="146" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="133" y="422.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">키워드형</text>
+<rect x="206" y="374" width="645" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="528.5" y="422.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">주소 공간</text>
+<rect x="851" y="374" width="118" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="910" y="422.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">3위</text>
+<rect x="969" y="374" width="122" height="81" fill="#9B480F" stroke="white"/>
+<text x="1030" y="422.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">1위</text>
+<rect x="1091" y="374" width="129" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="1155.5" y="422.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">2위</text>
+<rect x="60" y="455" width="146" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="133" y="503.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">복합형</text>
+<rect x="206" y="455" width="645" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="528.5" y="503.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">서로 다른 두 작업은 스택과 데이터를 따로 쓰나요?</text>
+<rect x="851" y="455" width="118" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="910" y="503.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">3위</text>
+<rect x="969" y="455" width="122" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="1030" y="503.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">2위</text>
+<rect x="1091" y="455" width="129" height="81" fill="#006D5A" stroke="white"/>
+<text x="1155.5" y="503.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">1위</text>
+<text x="60" y="588.75" font-size="25" fill="#006D5A" font-weight="700" text-anchor="start">검색 순서가 달라지면 Gemini가 받는 근거도 달라질까요?</text>
+<text x="60" y="652.35" font-size="21" fill="#42566D" font-weight="400" text-anchor="start">게시글 32개에서 같은 스레드 글을 찾도록 질문의 표현을 세 가지로 바꿨습니다.</text>
+</g>
+</svg>
