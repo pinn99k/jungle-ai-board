@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>검색 방식과 Top-K를 함께 고려해야 합니다</title>
+<rect width="1280" height="720" fill="#10263F"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#84E6D6" font-weight="700" text-anchor="start">WEEK 16　 /　 최종 회고</text>
+<text x="1220" y="51" font-size="20" fill="#C6D5E7" font-weight="400" text-anchor="end">12 / 12</text>
+<text x="60" y="134.1" font-size="46" fill="#FFFFFF" font-weight="700" text-anchor="start">검색 방식과 Top-K를 함께 고려해야 합니다</text>
+<text x="60" y="234.45" font-size="27" fill="#ECF4FF" font-weight="400" text-anchor="start">첫 번째 실험에서는 질문의 표현 방식에 따라</text>
+<text x="60" y="280.45" font-size="27" fill="#ECF4FF" font-weight="400" text-anchor="start">검색 기법별 정답 게시글의 순위가 달라지는 것을 확인했습니다.</text>
+<text x="60" y="370.45" font-size="27" fill="#ECF4FF" font-weight="400" text-anchor="start">두 번째 실험에서는 같은 수의 글을 전달해도 검색 방식에 따라</text>
+<text x="60" y="416.45" font-size="27" fill="#ECF4FF" font-weight="400" text-anchor="start">LLM이 답변에 필요한 근거를 받을 수 있는지가 달라졌습니다.</text>
+<text x="60" y="506.45" font-size="27" fill="#84E6D6" font-weight="700" text-anchor="start">이를 통해 RAG에서는 질문의 특성에 적합한 검색 방식을 선택하고,</text>
+<text x="60" y="552.45" font-size="27" fill="#84E6D6" font-weight="700" text-anchor="start">제한된 범위 안에서 필요한 근거를 효과적으로 확보할 수 있도록</text>
+<text x="60" y="598.45" font-size="27" fill="#84E6D6" font-weight="700" text-anchor="start">Top-K를 설정하는 것이 중요하다고 생각합니다.</text>
+</g>
+</svg>
