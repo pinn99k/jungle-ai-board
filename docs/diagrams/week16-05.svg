@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>Dense는 스레드 글을 근소한 차이로 1위에 올렸습니다</title>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#155AA0" font-weight="700" text-anchor="start">실험 1　/　Dense Search</text>
+<text x="1220" y="51" font-size="20" fill="#506076" font-weight="400" text-anchor="end">05 / 12</text>
+<text x="60" y="113.95" font-size="37" fill="#14263F" font-weight="700" text-anchor="start">Dense는 스레드 글을 근소한 차이로 1위에 올렸습니다</text>
+<text x="60" y="175.05" font-size="23" fill="#44566C" font-weight="400" text-anchor="start">“한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를 함께 사용할 수 있나요?”</text>
+<text x="60" y="226.05" font-size="23" fill="#155AA0" font-weight="700" text-anchor="start">질문 벡터 q  [0.67, 0.31, 0.21, 0.23, …]    d는 게시글 벡터입니다.</text>
+<rect x="60" y="260" width="266" height="69" fill="#14263F" stroke="white"/>
+<text x="193" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">게시글</text>
+<rect x="326" y="260" width="126" height="69" fill="#14263F" stroke="white"/>
+<text x="389" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">차원 1</text>
+<rect x="452" y="260" width="126" height="69" fill="#14263F" stroke="white"/>
+<text x="515" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">차원 2</text>
+<rect x="578" y="260" width="126" height="69" fill="#14263F" stroke="white"/>
+<text x="641" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">차원 3</text>
+<rect x="704" y="260" width="126" height="69" fill="#14263F" stroke="white"/>
+<text x="767" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">차원 4</text>
+<rect x="830" y="260" width="234" height="69" fill="#14263F" stroke="white"/>
+<text x="947" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">코사인 유사도</text>
+<rect x="1064" y="260" width="156" height="69" fill="#14263F" stroke="white"/>
+<text x="1142" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">순위</text>
+<rect x="60" y="329" width="266" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="193" y="371.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">프로세스와 스레드</text>
+<rect x="326" y="329" width="126" height="69" fill="#155AA0" stroke="white"/>
+<text x="389" y="371.2" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="middle">0.49</text>
+<rect x="452" y="329" width="126" height="69" fill="#155AA0" stroke="white"/>
+<text x="515" y="371.2" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="middle">0.39</text>
+<rect x="578" y="329" width="126" height="69" fill="#155AA0" stroke="white"/>
+<text x="641" y="371.2" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="middle">0.38</text>
+<rect x="704" y="329" width="126" height="69" fill="#EDF5FF" stroke="white"/>
+<text x="767" y="371.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.09</text>
+<rect x="830" y="329" width="234" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="947" y="371.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.660</text>
+<rect x="1064" y="329" width="156" height="69" fill="#155AA0" stroke="white"/>
+<text x="1142" y="371.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">1위</text>
+<rect x="60" y="398" width="266" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="193" y="440.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">DNS와 도메인 주소</text>
+<rect x="326" y="398" width="126" height="69" fill="#B7D8F8" stroke="white"/>
+<text x="389" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.32</text>
+<rect x="452" y="398" width="126" height="69" fill="#155AA0" stroke="white"/>
+<text x="515" y="440.2" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="middle">0.48</text>
+<rect x="578" y="398" width="126" height="69" fill="#B7D8F8" stroke="white"/>
+<text x="641" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.24</text>
+<rect x="704" y="398" width="126" height="69" fill="#EDF5FF" stroke="white"/>
+<text x="767" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.04</text>
+<rect x="830" y="398" width="234" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="947" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.653</text>
+<rect x="1064" y="398" width="156" height="69" fill="#E1EEFC" stroke="white"/>
+<text x="1142" y="440.2" font-size="22" fill="#155AA0" font-weight="700" text-anchor="middle">2위</text>
+<rect x="60" y="467" width="266" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="193" y="509.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">Pintos 우선순위 역전</text>
+<rect x="326" y="467" width="126" height="69" fill="#B7D8F8" stroke="white"/>
+<text x="389" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.25</text>
+<rect x="452" y="467" width="126" height="69" fill="#FFE5CC" stroke="white"/>
+<text x="515" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">−0.20</text>
+<rect x="578" y="467" width="126" height="69" fill="#EDF5FF" stroke="white"/>
+<text x="641" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.19</text>
+<rect x="704" y="467" width="126" height="69" fill="#155AA0" stroke="white"/>
+<text x="767" y="509.2" font-size="22" fill="#FFFFFF" font-weight="400" text-anchor="middle">0.36</text>
+<rect x="830" y="467" width="234" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="947" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.485</text>
+<rect x="1064" y="467" width="156" height="69" fill="#E1EEFC" stroke="white"/>
+<text x="1142" y="509.2" font-size="22" fill="#155AA0" font-weight="700" text-anchor="middle">3위</text>
+<text x="60" y="588.75" font-size="25" fill="#155AA0" font-weight="700" text-anchor="start">코사인 유사도    cos θ = (q · d) / (‖q‖ × ‖d‖)</text>
+<text x="60" y="652.35" font-size="21" fill="#42566D" font-weight="400" text-anchor="start">차원은 벡터의 좌표 하나입니다. 표에는 16개 중 4개만 표시했고, 점수는 16개 모두로 계산했습니다.</text>
+</g>
+</svg>
