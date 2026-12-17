@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>세 번째 글을 추가하자 Gemini의 답변이 달라졌습니다</title>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#9B480F" font-weight="700" text-anchor="start">실험 2　/　BM25와 Gemini의 실제 답변</text>
+<text x="1220" y="51" font-size="20" fill="#506076" font-weight="400" text-anchor="end">10 / 12</text>
+<text x="60" y="113.95" font-size="37" fill="#14263F" font-weight="700" text-anchor="start">세 번째 글을 추가하자 Gemini의 답변이 달라졌습니다</text>
+<text x="60" y="175.05" font-size="23" fill="#44566C" font-weight="400" text-anchor="start">“한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를 함께 사용할 수 있나요?”</text>
+<text x="60" y="256.1" font-size="26" fill="#9B480F" font-weight="700" text-anchor="start">Top-2　 DNS와 Pintos 글만 전달</text>
+<text x="60" y="310.45" font-size="27" fill="#14263F" font-weight="400" text-anchor="start">“제공된 정보에는 한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를</text>
+<text x="60" y="354.45" font-size="27" fill="#14263F" font-weight="400" text-anchor="start">사용할 수 있는지에 대한 내용이 포함되어 있지 않습니다.”</text>
+<text x="60" y="440.1" font-size="26" fill="#006D5A" font-weight="700" text-anchor="start">Top-3　 프로세스와 스레드 글을 추가</text>
+<text x="60" y="494.45" font-size="27" fill="#14263F" font-weight="400" text-anchor="start">“같은 프로세스 내의 스레드들은 코드, 데이터, 힙 영역을 공유하기</text>
+<text x="60" y="538.45" font-size="27" fill="#14263F" font-weight="400" text-anchor="start">때문에 동일한 주소 공간을 함께 사용할 수 있습니다.”</text>
+<text x="60" y="652.35" font-size="21" fill="#42566D" font-weight="400" text-anchor="start">BM25에서 세 번째로 찾은 스레드 글에 메모리 공유를 설명하는 근거가 있었습니다.</text>
+</g>
+</svg>
