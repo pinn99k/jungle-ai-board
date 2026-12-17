@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="482" viewBox="0 0 1600 482" role="img" aria-labelledby="title">
+<title id="title">검색 방식과 Top-K를 함께 고려해야 합니다</title>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<rect x="0" y="0" width="1600" height="482" fill="#10263F" stroke="white"/>
+<text x="50" y="63" font-size="36" font-weight="700" text-anchor="start" fill="#FFFFFF">검색 방식과 Top-K를 함께 고려해야 합니다</text>
+<text x="50" y="128" font-size="26" font-weight="400" text-anchor="start" fill="#ECF4FF">첫 번째 실험에서는 질문의 표현 방식에 따라</text>
+<text x="50" y="170" font-size="26" font-weight="400" text-anchor="start" fill="#ECF4FF">검색 기법별 정답 게시글의 순위가 달라지는 것을 확인했습니다.</text>
+<text x="50" y="235" font-size="26" font-weight="400" text-anchor="start" fill="#ECF4FF">두 번째 실험에서는 같은 수의 글을 전달해도 검색 방식에 따라</text>
+<text x="50" y="277" font-size="26" font-weight="400" text-anchor="start" fill="#ECF4FF">LLM이 답변에 필요한 근거를 받을 수 있는지가 달라졌습니다.</text>
+<text x="50" y="342" font-size="26" font-weight="700" text-anchor="start" fill="#84E6D6">이를 통해 RAG에서는 질문의 특성에 적합한 검색 방식을 선택하고,</text>
+<text x="50" y="384" font-size="26" font-weight="700" text-anchor="start" fill="#84E6D6">제한된 범위 안에서 필요한 근거를 효과적으로 확보할 수 있도록</text>
+<text x="50" y="426" font-size="26" font-weight="700" text-anchor="start" fill="#84E6D6">Top-K를 설정하는 것이 중요하다고 생각합니다.</text>
+</g>
+</svg>
