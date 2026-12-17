@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>BM25는 ‘주소를’과 ‘동시에’가 겹친 DNS 글을 골랐습니다</title>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#9B480F" font-weight="700" text-anchor="start">실험 1　/　Sparse Search와 BM25</text>
+<text x="1220" y="51" font-size="20" fill="#506076" font-weight="400" text-anchor="end">06 / 12</text>
+<text x="60" y="113.95" font-size="37" fill="#14263F" font-weight="700" text-anchor="start">BM25는 ‘주소를’과 ‘동시에’가 겹친 DNS 글을 골랐습니다</text>
+<text x="60" y="175.05" font-size="23" fill="#44566C" font-weight="400" text-anchor="start">“한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를 함께 사용할 수 있나요?”</text>
+<text x="60" y="226.05" font-size="23" fill="#9B480F" font-weight="700" text-anchor="start">BM25는 다른 글에 잘 나오지 않는 표현에 높은 가중치를 주고, 등장 횟수와 글 길이도 반영합니다.</text>
+<rect x="60" y="260" width="266" height="69" fill="#14263F" stroke="white"/>
+<text x="193" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">게시글</text>
+<rect x="326" y="260" width="377" height="69" fill="#14263F" stroke="white"/>
+<text x="514.5" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">게시글과 댓글 속 표현</text>
+<rect x="703" y="260" width="226" height="69" fill="#14263F" stroke="white"/>
+<text x="816" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">질문과 겹치는 말</text>
+<rect x="929" y="260" width="166" height="69" fill="#14263F" stroke="white"/>
+<text x="1012" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">BM25 점수</text>
+<rect x="1095" y="260" width="125" height="69" fill="#14263F" stroke="white"/>
+<text x="1157.5" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">순위</text>
+<rect x="60" y="329" width="266" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="193" y="371.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">프로세스와 스레드</text>
+<rect x="326" y="329" width="377" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="514.5" y="371.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">같은 프로세스의 스레드는…</text>
+<rect x="703" y="329" width="226" height="69" fill="#FDEBDD" stroke="white"/>
+<text x="816" y="371.2" font-size="22" fill="#9B480F" font-weight="700" text-anchor="middle">같은</text>
+<rect x="929" y="329" width="166" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="1012" y="371.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">11.433</text>
+<rect x="1095" y="329" width="125" height="69" fill="#FDEBDD" stroke="white"/>
+<text x="1157.5" y="371.2" font-size="22" fill="#9B480F" font-weight="700" text-anchor="middle">3위</text>
+<rect x="60" y="398" width="266" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="193" y="440.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">DNS와 도메인 주소</text>
+<rect x="326" y="398" width="377" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="514.5" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle" textLength="363" lengthAdjust="spacingAndGlyphs">도메인 주소를 찾는 과정 …동시에…</text>
+<rect x="703" y="398" width="226" height="69" fill="#FDEBDD" stroke="white"/>
+<text x="816" y="440.2" font-size="22" fill="#9B480F" font-weight="700" text-anchor="middle">주소를, 동시에</text>
+<rect x="929" y="398" width="166" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="1012" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">13.833</text>
+<rect x="1095" y="398" width="125" height="69" fill="#9B480F" stroke="white"/>
+<text x="1157.5" y="440.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">1위</text>
+<rect x="60" y="467" width="266" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="193" y="509.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">Pintos 우선순위 역전</text>
+<rect x="326" y="467" width="377" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="514.5" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">낮은 우선순위의 작업이…</text>
+<rect x="703" y="467" width="226" height="69" fill="#FDEBDD" stroke="white"/>
+<text x="816" y="509.2" font-size="22" fill="#9B480F" font-weight="700" text-anchor="middle">작업이</text>
+<rect x="929" y="467" width="166" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="1012" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">12.758</text>
+<rect x="1095" y="467" width="125" height="69" fill="#FDEBDD" stroke="white"/>
+<text x="1157.5" y="509.2" font-size="22" fill="#9B480F" font-weight="700" text-anchor="middle">2위</text>
+<text x="60" y="588.75" font-size="25" fill="#9B480F" font-weight="700" text-anchor="start">BM25(D, Q) = Σ IDF(t) × f × (k₁ + 1) / [f + k₁ × (1 − b + b × |D| / avgdl)]</text>
+<text x="60" y="652.35" font-size="21" fill="#42566D" font-weight="400" text-anchor="start">한글을 두 글자씩 겹쳐 나눠 계산했습니다. 표에는 질문과 겹친 표현 중 일부만 표시했습니다.</text>
+</g>
+</svg>
