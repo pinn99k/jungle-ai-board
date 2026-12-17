@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>세 검색 방식은 어떤 단서로 순위를 정할까요?</title>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#006D5A" font-weight="700" text-anchor="start">실험 1　/　검색 방식 비교</text>
+<text x="1220" y="51" font-size="20" fill="#506076" font-weight="400" text-anchor="end">04 / 12</text>
+<text x="60" y="113.95" font-size="37" fill="#14263F" font-weight="700" text-anchor="start">세 검색 방식은 어떤 단서로 순위를 정할까요?</text>
+<text x="60" y="175.05" font-size="23" fill="#44566C" font-weight="400" text-anchor="start">RAG에서는 검색한 글을 질문과 함께 LLM에 전달합니다. 어떤 글을 고를지는 검색 방식에 따라 달라집니다.</text>
+<rect x="60" y="212" width="222" height="81" fill="#14263F" stroke="white"/>
+<text x="171" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">검색 방식</text>
+<rect x="282" y="212" width="300" height="81" fill="#14263F" stroke="white"/>
+<text x="432" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">비유</text>
+<rect x="582" y="212" width="386" height="81" fill="#14263F" stroke="white"/>
+<text x="775" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">비교 대상</text>
+<rect x="968" y="212" width="252" height="81" fill="#14263F" stroke="white"/>
+<text x="1094" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">계산 방법</text>
+<rect x="60" y="293" width="222" height="81" fill="#155AA0" stroke="white"/>
+<text x="171" y="341.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Dense</text>
+<rect x="282" y="293" width="300" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="432" y="341.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">의미 지도</text>
+<rect x="582" y="293" width="386" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="775" y="341.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">질문과 글의 벡터 방향</text>
+<rect x="968" y="293" width="252" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="1094" y="341.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">코사인 유사도</text>
+<rect x="60" y="374" width="222" height="81" fill="#9B480F" stroke="white"/>
+<text x="171" y="422.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sparse</text>
+<rect x="282" y="374" width="300" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="432" y="422.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">책 뒤의 찾아보기</text>
+<rect x="582" y="374" width="386" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="775" y="422.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">겹치는 표현의 빈도와 희귀도</text>
+<rect x="968" y="374" width="252" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="1094" y="422.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">BM25</text>
+<rect x="60" y="455" width="222" height="81" fill="#006D5A" stroke="white"/>
+<text x="171" y="503.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Hybrid</text>
+<rect x="282" y="455" width="300" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="432" y="503.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">두 심사위원의 평가</text>
+<rect x="582" y="455" width="386" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="775" y="503.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">두 검색에서 받은 순위</text>
+<rect x="968" y="455" width="252" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="1094" y="503.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">RRF 순위 합산</text>
+<text x="60" y="588.75" font-size="25" fill="#006D5A" font-weight="700" text-anchor="start">같은 질문을 세 방식으로 검색해 정답 글이 몇 위에 오는지 비교했습니다.</text>
+<text x="60" y="652.35" font-size="21" fill="#42566D" font-weight="400" text-anchor="start">앱은 Dense 검색을 씁니다. 비교 실험에서는 TF-IDF와 LSA로 16차원 벡터를 만들어 BM25, Hybrid와 비교했습니다.</text>
+</g>
+</svg>
