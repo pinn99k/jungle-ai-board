@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="320" viewBox="0 0 1600 320" role="img" aria-labelledby="title">
+<title id="title">검색 방식별 스레드 글의 위치</title>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<rect x="0" y="0" width="310" height="80" fill="#10263F" stroke="white"/>
+<text x="155" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">검색 방식</text>
+<rect x="310" y="0" width="430" height="80" fill="#10263F" stroke="white"/>
+<text x="525" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">1위</text>
+<rect x="740" y="0" width="430" height="80" fill="#10263F" stroke="white"/>
+<text x="955" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">2위</text>
+<rect x="1170" y="0" width="430" height="80" fill="#10263F" stroke="white"/>
+<text x="1385" y="49" font-size="26" font-weight="700" text-anchor="middle" fill="#FFFFFF">3위</text>
+<rect x="0" y="80" width="310" height="80" fill="#EEF3F8" stroke="white"/>
+<text x="155" y="129" font-size="26" font-weight="700" text-anchor="middle" fill="#14263F">Dense</text>
+<rect x="310" y="80" width="430" height="80" fill="#DDEBFA" stroke="white"/>
+<text x="525" y="129" font-size="26" font-weight="700" text-anchor="middle" fill="#155AA0">프로세스와 스레드</text>
+<rect x="740" y="80" width="430" height="80" fill="#EEF3F8" stroke="white"/>
+<text x="955" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#14263F">DNS와 도메인 주소</text>
+<rect x="1170" y="80" width="430" height="80" fill="#EEF3F8" stroke="white"/>
+<text x="1385" y="129" font-size="26" font-weight="400" text-anchor="middle" fill="#14263F">Pintos 우선순위 역전</text>
+<rect x="0" y="160" width="310" height="80" fill="#F8FAFC" stroke="white"/>
+<text x="155" y="209" font-size="26" font-weight="700" text-anchor="middle" fill="#14263F">BM25</text>
+<rect x="310" y="160" width="430" height="80" fill="#F8FAFC" stroke="white"/>
+<text x="525" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#14263F">DNS와 도메인 주소</text>
+<rect x="740" y="160" width="430" height="80" fill="#F8FAFC" stroke="white"/>
+<text x="955" y="209" font-size="26" font-weight="400" text-anchor="middle" fill="#14263F">Pintos 우선순위 역전</text>
+<rect x="1170" y="160" width="430" height="80" fill="#DDEBFA" stroke="white"/>
+<text x="1385" y="209" font-size="26" font-weight="700" text-anchor="middle" fill="#155AA0">프로세스와 스레드</text>
+<rect x="0" y="240" width="310" height="80" fill="#EEF3F8" stroke="white"/>
+<text x="155" y="289" font-size="26" font-weight="700" text-anchor="middle" fill="#14263F">Hybrid</text>
+<rect x="310" y="240" width="430" height="80" fill="#EEF3F8" stroke="white"/>
+<text x="525" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#14263F">DNS와 도메인 주소</text>
+<rect x="740" y="240" width="430" height="80" fill="#DDEBFA" stroke="white"/>
+<text x="955" y="289" font-size="26" font-weight="700" text-anchor="middle" fill="#155AA0">프로세스와 스레드</text>
+<rect x="1170" y="240" width="430" height="80" fill="#EEF3F8" stroke="white"/>
+<text x="1385" y="289" font-size="26" font-weight="400" text-anchor="middle" fill="#14263F">Pintos 우선순위 역전</text>
+</g>
+</svg>
