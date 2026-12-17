@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>같은 질문, 같은 LLM, 다른 검색 결과</title>
+<rect width="1280" height="720" fill="#10263F"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="640" y="198.75" font-size="25" fill="#84E6D6" font-weight="700" text-anchor="middle">WEEK 16    /    1팀 국환</text>
+<text x="640" y="298.6" font-size="56" fill="#FFFFFF" font-weight="700" text-anchor="middle">같은 질문, 같은 LLM, 다른 검색 결과</text>
+<text x="640" y="386.6" font-size="36" fill="#E0EDFA" font-weight="400" text-anchor="middle">검색 방식과 Top-K가 RAG 답변에 미치는 영향</text>
+<text x="640" y="459.1" font-size="26" fill="#84E6D6" font-weight="700" text-anchor="middle">AI 게시판 도우미　 /　 Dense · BM25 · Hybrid</text>
+</g>
+</svg>
