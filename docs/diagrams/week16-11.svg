@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>두 편씩 전달했을 때 Dense와 Hybrid가 답변에 성공했습니다</title>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#006D5A" font-weight="700" text-anchor="start">실험 2　/　Gemini 응답 9건</text>
+<text x="1220" y="51" font-size="20" fill="#506076" font-weight="400" text-anchor="end">11 / 12</text>
+<text x="60" y="113.95" font-size="37" fill="#14263F" font-weight="700" text-anchor="start">두 편씩 전달했을 때 Dense와 Hybrid가 답변에 성공했습니다</text>
+<text x="60" y="175.05" font-size="23" fill="#44566C" font-weight="400" text-anchor="start">같은 프로세스의 스레드가 메모리를 공유한다고 설명하고, 스레드 글을 출처로 제시하면 성공으로 봤습니다.</text>
+<rect x="60" y="212" width="257" height="81" fill="#14263F" stroke="white"/>
+<text x="188.5" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">전달 범위</text>
+<rect x="317" y="212" width="301" height="81" fill="#14263F" stroke="white"/>
+<text x="467.5" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Dense</text>
+<rect x="618" y="212" width="301" height="81" fill="#14263F" stroke="white"/>
+<text x="768.5" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">BM25</text>
+<rect x="919" y="212" width="301" height="81" fill="#14263F" stroke="white"/>
+<text x="1069.5" y="260.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Hybrid</text>
+<rect x="60" y="293" width="257" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="188.5" y="341.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">Top-1</text>
+<rect x="317" y="293" width="301" height="81" fill="#D6F1E8" stroke="white"/>
+<text x="467.5" y="341.2" font-size="22" fill="#006D5A" font-weight="700" text-anchor="middle">답변 성공</text>
+<rect x="618" y="293" width="301" height="81" fill="#FCE9D9" stroke="white"/>
+<text x="768.5" y="341.2" font-size="22" fill="#9B480F" font-weight="700" text-anchor="middle">근거 부족</text>
+<rect x="919" y="293" width="301" height="81" fill="#FCE9D9" stroke="white"/>
+<text x="1069.5" y="341.2" font-size="22" fill="#9B480F" font-weight="700" text-anchor="middle">근거 부족</text>
+<rect x="60" y="374" width="257" height="81" fill="#F8FAFC" stroke="white"/>
+<text x="188.5" y="422.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">Top-2</text>
+<rect x="317" y="374" width="301" height="81" fill="#D6F1E8" stroke="white"/>
+<text x="467.5" y="422.2" font-size="22" fill="#006D5A" font-weight="700" text-anchor="middle">답변 성공</text>
+<rect x="618" y="374" width="301" height="81" fill="#FCE9D9" stroke="white"/>
+<text x="768.5" y="422.2" font-size="22" fill="#9B480F" font-weight="700" text-anchor="middle">근거 부족</text>
+<rect x="919" y="374" width="301" height="81" fill="#D6F1E8" stroke="white"/>
+<text x="1069.5" y="422.2" font-size="22" fill="#006D5A" font-weight="700" text-anchor="middle">답변 성공</text>
+<rect x="60" y="455" width="257" height="81" fill="#EEF3F8" stroke="white"/>
+<text x="188.5" y="503.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">Top-3</text>
+<rect x="317" y="455" width="301" height="81" fill="#D6F1E8" stroke="white"/>
+<text x="467.5" y="503.2" font-size="22" fill="#006D5A" font-weight="700" text-anchor="middle">답변 성공</text>
+<rect x="618" y="455" width="301" height="81" fill="#D6F1E8" stroke="white"/>
+<text x="768.5" y="503.2" font-size="22" fill="#006D5A" font-weight="700" text-anchor="middle">답변 성공</text>
+<rect x="919" y="455" width="301" height="81" fill="#D6F1E8" stroke="white"/>
+<text x="1069.5" y="503.2" font-size="22" fill="#006D5A" font-weight="700" text-anchor="middle">답변 성공</text>
+<text x="60" y="588.75" font-size="25" fill="#006D5A" font-weight="700" text-anchor="start">Hybrid는 두 번째 글에서, BM25는 세 번째 글에서 메모리 공유의 근거를 찾았습니다.</text>
+<text x="60" y="652.35" font-size="21" fill="#42566D" font-weight="400" text-anchor="start">첫 질문에서 답변과 출처가 처음으로 모두 맞은 시점은 Dense 1편, Hybrid 2편, BM25 3편이었습니다.</text>
+</g>
+</svg>
