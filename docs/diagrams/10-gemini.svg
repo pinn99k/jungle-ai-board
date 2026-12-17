@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="368" viewBox="0 0 1600 368" role="img" aria-labelledby="title">
+<title id="title">BM25와 Gemini의 실제 답변</title>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<rect x="0" y="0" width="1600" height="368" fill="#FFFFFF" stroke="white"/>
+<text x="32" y="43" font-size="26" font-weight="700" text-anchor="start" fill="#9B480F">Top-2　 DNS와 Pintos 글만 전달</text>
+<text x="32" y="91" font-size="26" font-weight="400" text-anchor="start" fill="#14263F">“제공된 정보에는 한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를</text>
+<text x="32" y="132" font-size="26" font-weight="400" text-anchor="start" fill="#14263F">사용할 수 있는지에 대한 내용이 포함되어 있지 않습니다.”</text>
+<text x="32" y="222" font-size="26" font-weight="700" text-anchor="start" fill="#006D5A">Top-3　 프로세스와 스레드 글을 추가</text>
+<text x="32" y="270" font-size="26" font-weight="400" text-anchor="start" fill="#14263F">“같은 프로세스 내의 스레드들은 코드, 데이터, 힙 영역을 공유하기</text>
+<text x="32" y="311" font-size="26" font-weight="400" text-anchor="start" fill="#14263F">때문에 동일한 주소 공간을 함께 사용할 수 있습니다.”</text>
+</g>
+</svg>
