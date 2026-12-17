@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" xml:space="preserve">
+<title>두 순위를 합쳐도 DNS 글이 1위였습니다</title>
+<rect width="1280" height="720" fill="#FFFFFF"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif">
+<text x="60" y="51" font-size="20" fill="#006D5A" font-weight="700" text-anchor="start">실험 1　/　Hybrid Search와 RRF</text>
+<text x="1220" y="51" font-size="20" fill="#506076" font-weight="400" text-anchor="end">07 / 12</text>
+<text x="60" y="113.95" font-size="37" fill="#14263F" font-weight="700" text-anchor="start">두 순위를 합쳐도 DNS 글이 1위였습니다</text>
+<text x="60" y="175.05" font-size="23" fill="#44566C" font-weight="400" text-anchor="start">“한 프로그램에서 동시에 실행되는 두 작업이 같은 주소를 함께 사용할 수 있나요?”</text>
+<text x="60" y="226.05" font-size="23" fill="#006D5A" font-weight="700" text-anchor="start">RRF 점수 = 1 / (10 + Dense 순위) + 1 / (10 + BM25 순위)</text>
+<rect x="60" y="260" width="275" height="69" fill="#14263F" stroke="white"/>
+<text x="197.5" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">게시글</text>
+<rect x="335" y="260" width="160" height="69" fill="#14263F" stroke="white"/>
+<text x="415" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">Dense 순위</text>
+<rect x="495" y="260" width="162" height="69" fill="#14263F" stroke="white"/>
+<text x="576" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">BM25 순위</text>
+<rect x="657" y="260" width="250" height="69" fill="#14263F" stroke="white"/>
+<text x="782" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">RRF 계산</text>
+<rect x="907" y="260" width="165" height="69" fill="#14263F" stroke="white"/>
+<text x="989.5" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">합산 점수</text>
+<rect x="1072" y="260" width="148" height="69" fill="#14263F" stroke="white"/>
+<text x="1146" y="302.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">최종 순위</text>
+<rect x="60" y="329" width="275" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="197.5" y="371.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">프로세스와 스레드</text>
+<rect x="335" y="329" width="160" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="415" y="371.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">1위</text>
+<rect x="495" y="329" width="162" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="576" y="371.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">3위</text>
+<rect x="657" y="329" width="250" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="782" y="371.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">1/11 + 1/13</text>
+<rect x="907" y="329" width="165" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="989.5" y="371.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.1678</text>
+<rect x="1072" y="329" width="148" height="69" fill="#DBF4ED" stroke="white"/>
+<text x="1146" y="371.2" font-size="22" fill="#006D5A" font-weight="700" text-anchor="middle">2위</text>
+<rect x="60" y="398" width="275" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="197.5" y="440.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">DNS와 도메인 주소</text>
+<rect x="335" y="398" width="160" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="415" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">2위</text>
+<rect x="495" y="398" width="162" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="576" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">1위</text>
+<rect x="657" y="398" width="250" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="782" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">1/12 + 1/11</text>
+<rect x="907" y="398" width="165" height="69" fill="#F8FAFC" stroke="white"/>
+<text x="989.5" y="440.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.1742</text>
+<rect x="1072" y="398" width="148" height="69" fill="#006D5A" stroke="white"/>
+<text x="1146" y="440.2" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">1위</text>
+<rect x="60" y="467" width="275" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="197.5" y="509.2" font-size="22" fill="#14263F" font-weight="700" text-anchor="middle">Pintos 우선순위 역전</text>
+<rect x="335" y="467" width="160" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="415" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">3위</text>
+<rect x="495" y="467" width="162" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="576" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">2위</text>
+<rect x="657" y="467" width="250" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="782" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">1/13 + 1/12</text>
+<rect x="907" y="467" width="165" height="69" fill="#EEF3F8" stroke="white"/>
+<text x="989.5" y="509.2" font-size="22" fill="#14263F" font-weight="400" text-anchor="middle">0.1603</text>
+<rect x="1072" y="467" width="148" height="69" fill="#DBF4ED" stroke="white"/>
+<text x="1146" y="509.2" font-size="22" fill="#006D5A" font-weight="700" text-anchor="middle">3위</text>
+<text x="60" y="588.75" font-size="25" fill="#006D5A" font-weight="700" text-anchor="start">DNS 글은 두 검색 모두에서 2위 안에 들어 합산 점수가 가장 높았습니다.</text>
+<text x="60" y="652.35" font-size="21" fill="#42566D" font-weight="400" text-anchor="start">이 표에서는 세 글 사이의 상대 순위를 사용했습니다. 순위가 높을수록 분모가 작아져 점수가 커집니다.</text>
+</g>
+</svg>
